@@ -1,0 +1,505 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		36CA1A71330C7D774ED12A70 /* UXTrainerApp.swift */ = {isa = PBXBuildFile; fileRef = 5BE4A033417DB4A40EDDC72D /* UXTrainerApp.swift */; };
+		C25AFACE8F54E9FE0D82842A /* AppState.swift */ = {isa = PBXBuildFile; fileRef = EF616061C84439B1F3CEAB92 /* AppState.swift */; };
+		1AB9B0D6B962AF5155D3EAA9 /* GlassStyles.swift */ = {isa = PBXBuildFile; fileRef = 7BBFA84CB58780F5232CCE0D /* GlassStyles.swift */; };
+		E0A00A84B9FBD57BCFFBCBB7 /* ContentRepository.swift */ = {isa = PBXBuildFile; fileRef = 03C79262DBFED26E5D416E01 /* ContentRepository.swift */; };
+		891FBF05BC2C54F563F59B03 /* NotificationService.swift */ = {isa = PBXBuildFile; fileRef = 2090AF1F1109D37DD0B15F20 /* NotificationService.swift */; };
+		5D8ABDFDE2194D5880C97001 /* SoundService.swift */ = {isa = PBXBuildFile; fileRef = 20A5031CFF112B1F9F92C957 /* SoundService.swift */; };
+		43431D311B4C8F724D5B61C8 /* SpotlightIndexer.swift */ = {isa = PBXBuildFile; fileRef = E88F1B1C6AF78C5BB1E1289E /* SpotlightIndexer.swift */; };
+		D30CA25785BD9794E88270BE /* TelegramSyncService.swift */ = {isa = PBXBuildFile; fileRef = 30F7F39F2A327221FB402C8B /* TelegramSyncService.swift */; };
+		0CBA4EC564F63B5C66CAB942 /* AvatarView.swift */ = {isa = PBXBuildFile; fileRef = 699295650FAB68F8057783DD /* AvatarView.swift */; };
+		0DD0E03572FE80A4B364BE8F /* AwardMedalView.swift */ = {isa = PBXBuildFile; fileRef = 83289007F461EF858081FD5F /* AwardMedalView.swift */; };
+		630E1E7BA0A9D6A8DA88028F /* HangingKeglOverlay.swift */ = {isa = PBXBuildFile; fileRef = 3C0B19231AC80FFDE55269EE /* HangingKeglOverlay.swift */; };
+		65C1B4DC70E5205211F20089 /* IllustrationView.swift */ = {isa = PBXBuildFile; fileRef = CDD0F0A1DC46CC6D53DD0DA1 /* IllustrationView.swift */; };
+		A6FD946267BD15AC212DEBA2 /* KeglResultScene.swift */ = {isa = PBXBuildFile; fileRef = B7420EF3EEF5588BB50C9D62 /* KeglResultScene.swift */; };
+		F3AF2549AB670A6DE9E282F4 /* ShareCards.swift */ = {isa = PBXBuildFile; fileRef = A958F149AB3A3EC2FA119A1B /* ShareCards.swift */; };
+		8126DFE4708094E861252B2A /* SkillRadarChart.swift */ = {isa = PBXBuildFile; fileRef = 636996F0994F9C281AB56DD3 /* SkillRadarChart.swift */; };
+		EB991B5EC88240088D70C680 /* HomeView.swift */ = {isa = PBXBuildFile; fileRef = 06E63FC1D9F27BBC61E120A8 /* HomeView.swift */; };
+		B51FB18B17F45D0E930FADEF /* CalendarView.swift */ = {isa = PBXBuildFile; fileRef = FA91D4C0095A8D2EB2BDBBA4 /* CalendarView.swift */; };
+		1131C8CAC5FE24150A4601FF /* RoadmapView.swift */ = {isa = PBXBuildFile; fileRef = B9A8FF71921D95639CD23DFF /* RoadmapView.swift */; };
+		9147BDCE6651378EDB36CCAD /* TracksView.swift */ = {isa = PBXBuildFile; fileRef = 1A1B0423DDA84C504EBB29C5 /* TracksView.swift */; };
+		BB31C65009F68A7BC786FB7F /* SearchTabView.swift */ = {isa = PBXBuildFile; fileRef = CBD5E002365E3E11BB65AF0C /* SearchTabView.swift */; };
+		F46786F8008D5165EDF68E1C /* LessonView.swift */ = {isa = PBXBuildFile; fileRef = 276C1094AC4964B6C9B949C6 /* LessonView.swift */; };
+		CE2CD304D6FCFB19780B3B44 /* QuizView.swift */ = {isa = PBXBuildFile; fileRef = D43A5359A02F405F499E45FC /* QuizView.swift */; };
+		AC192303D0F7AD595AECD12D /* OnboardingView.swift */ = {isa = PBXBuildFile; fileRef = C9A85F1BAE3E7CFF1FD37919 /* OnboardingView.swift */; };
+		7A3088F904E169781883B94B /* ProfileView.swift */ = {isa = PBXBuildFile; fileRef = 232075C1969FB724CB0B1736 /* ProfileView.swift */; };
+		A7B59D8D914DC1B257E4D017 /* SettingsView.swift */ = {isa = PBXBuildFile; fileRef = FB5CEDB2BEB3A241BA169DB7 /* SettingsView.swift */; };
+		637C15CCA4F1A13CDD0EBCF0 /* Assets.xcassets */ = {isa = PBXBuildFile; fileRef = C4D4DFF9657A1207E4202027 /* Assets.xcassets */; };
+		D520C802000C1635189F7635 /* content.json */ = {isa = PBXBuildFile; fileRef = 9B10E3B8CC58C3521B4B8781 /* content.json */; };
+		0F2CABE5CFC2B0D7A683E242 /* content.en.json */ = {isa = PBXBuildFile; fileRef = 36231663B557BE70D8671CC3 /* content.en.json */; };
+		5337FD7192B862FFA03D4638 /* illustrations.json */ = {isa = PBXBuildFile; fileRef = 98B96007FBD370A4782A12FD /* illustrations.json */; };
+		FDE7516928350120EF71F5A5 /* illustrations.en.json */ = {isa = PBXBuildFile; fileRef = 0777D51E58435E420D64C82D /* illustrations.en.json */; };
+		CFD1F347A1A15E3271992FEB /* UXTrainerWidget.swift */ = {isa = PBXBuildFile; fileRef = B245B667B1395893A2FFF3A2 /* UXTrainerWidget.swift */; };
+		68F6D73DE329509228C0540D /* Assets.xcassets */ = {isa = PBXBuildFile; fileRef = AB88131129FA1B8213F6E015 /* Assets.xcassets */; };
+		DF06AA27DEFD229D9A6F9710 /* UXTrainerCore in Frameworks */ = {isa = PBXBuildFile; productRef = 58C0777EFEE0376875E68902 /* UXTrainerCore */; };
+		34177334575BED48A6FDA651 /* UXTrainerCore in Frameworks */ = {isa = PBXBuildFile; productRef = C7A2F2160F8B22E90390E7D2 /* UXTrainerCore */; };
+		F2FA928D908AADBDE13D7FDA /* UXTrainerWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = BA7BEDE2CDF89C8F36C52623 /* UXTrainerWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		B14A7800EEEE0845ED0FCEAD /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 344B47B2155A049866A6648C /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 6F7DC75BB0C73ACF798AB496;
+			remoteInfo = UXTrainerWidget;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		B6DF7B5F8B5472B2C04BB233 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				F2FA928D908AADBDE13D7FDA /* UXTrainerWidget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		5BE4A033417DB4A40EDDC72D /* UXTrainerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "UXTrainerApp.swift"; path = "UXTrainer/App/UXTrainerApp.swift"; sourceTree = SOURCE_ROOT; };
+		EF616061C84439B1F3CEAB92 /* AppState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AppState.swift"; path = "UXTrainer/App/AppState.swift"; sourceTree = SOURCE_ROOT; };
+		7BBFA84CB58780F5232CCE0D /* GlassStyles.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "GlassStyles.swift"; path = "UXTrainer/Design/GlassStyles.swift"; sourceTree = SOURCE_ROOT; };
+		03C79262DBFED26E5D416E01 /* ContentRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ContentRepository.swift"; path = "UXTrainer/Services/ContentRepository.swift"; sourceTree = SOURCE_ROOT; };
+		2090AF1F1109D37DD0B15F20 /* NotificationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "NotificationService.swift"; path = "UXTrainer/Services/NotificationService.swift"; sourceTree = SOURCE_ROOT; };
+		20A5031CFF112B1F9F92C957 /* SoundService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SoundService.swift"; path = "UXTrainer/Services/SoundService.swift"; sourceTree = SOURCE_ROOT; };
+		E88F1B1C6AF78C5BB1E1289E /* SpotlightIndexer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SpotlightIndexer.swift"; path = "UXTrainer/Services/SpotlightIndexer.swift"; sourceTree = SOURCE_ROOT; };
+		30F7F39F2A327221FB402C8B /* TelegramSyncService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "TelegramSyncService.swift"; path = "UXTrainer/Services/TelegramSyncService.swift"; sourceTree = SOURCE_ROOT; };
+		699295650FAB68F8057783DD /* AvatarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AvatarView.swift"; path = "UXTrainer/Components/AvatarView.swift"; sourceTree = SOURCE_ROOT; };
+		83289007F461EF858081FD5F /* AwardMedalView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AwardMedalView.swift"; path = "UXTrainer/Components/AwardMedalView.swift"; sourceTree = SOURCE_ROOT; };
+		3C0B19231AC80FFDE55269EE /* HangingKeglOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "HangingKeglOverlay.swift"; path = "UXTrainer/Components/HangingKeglOverlay.swift"; sourceTree = SOURCE_ROOT; };
+		CDD0F0A1DC46CC6D53DD0DA1 /* IllustrationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "IllustrationView.swift"; path = "UXTrainer/Components/IllustrationView.swift"; sourceTree = SOURCE_ROOT; };
+		B7420EF3EEF5588BB50C9D62 /* KeglResultScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "KeglResultScene.swift"; path = "UXTrainer/Components/KeglResultScene.swift"; sourceTree = SOURCE_ROOT; };
+		A958F149AB3A3EC2FA119A1B /* ShareCards.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ShareCards.swift"; path = "UXTrainer/Components/ShareCards.swift"; sourceTree = SOURCE_ROOT; };
+		636996F0994F9C281AB56DD3 /* SkillRadarChart.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SkillRadarChart.swift"; path = "UXTrainer/Components/SkillRadarChart.swift"; sourceTree = SOURCE_ROOT; };
+		06E63FC1D9F27BBC61E120A8 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "HomeView.swift"; path = "UXTrainer/Views/HomeView.swift"; sourceTree = SOURCE_ROOT; };
+		FA91D4C0095A8D2EB2BDBBA4 /* CalendarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "CalendarView.swift"; path = "UXTrainer/Views/CalendarView.swift"; sourceTree = SOURCE_ROOT; };
+		B9A8FF71921D95639CD23DFF /* RoadmapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "RoadmapView.swift"; path = "UXTrainer/Views/RoadmapView.swift"; sourceTree = SOURCE_ROOT; };
+		1A1B0423DDA84C504EBB29C5 /* TracksView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "TracksView.swift"; path = "UXTrainer/Views/TracksView.swift"; sourceTree = SOURCE_ROOT; };
+		CBD5E002365E3E11BB65AF0C /* SearchTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SearchTabView.swift"; path = "UXTrainer/Views/SearchTabView.swift"; sourceTree = SOURCE_ROOT; };
+		276C1094AC4964B6C9B949C6 /* LessonView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "LessonView.swift"; path = "UXTrainer/Views/LessonView.swift"; sourceTree = SOURCE_ROOT; };
+		D43A5359A02F405F499E45FC /* QuizView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "QuizView.swift"; path = "UXTrainer/Views/QuizView.swift"; sourceTree = SOURCE_ROOT; };
+		C9A85F1BAE3E7CFF1FD37919 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "OnboardingView.swift"; path = "UXTrainer/Views/OnboardingView.swift"; sourceTree = SOURCE_ROOT; };
+		232075C1969FB724CB0B1736 /* ProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ProfileView.swift"; path = "UXTrainer/Views/ProfileView.swift"; sourceTree = SOURCE_ROOT; };
+		FB5CEDB2BEB3A241BA169DB7 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SettingsView.swift"; path = "UXTrainer/Views/SettingsView.swift"; sourceTree = SOURCE_ROOT; };
+		C4D4DFF9657A1207E4202027 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = "Assets.xcassets"; path = "UXTrainer/Assets.xcassets"; sourceTree = SOURCE_ROOT; };
+		9B10E3B8CC58C3521B4B8781 /* content.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = "content.json"; path = "UXTrainer/Resources/content.json"; sourceTree = SOURCE_ROOT; };
+		36231663B557BE70D8671CC3 /* content.en.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = "content.en.json"; path = "UXTrainer/Resources/content.en.json"; sourceTree = SOURCE_ROOT; };
+		98B96007FBD370A4782A12FD /* illustrations.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = "illustrations.json"; path = "UXTrainer/Resources/illustrations.json"; sourceTree = SOURCE_ROOT; };
+		0777D51E58435E420D64C82D /* illustrations.en.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = "illustrations.en.json"; path = "UXTrainer/Resources/illustrations.en.json"; sourceTree = SOURCE_ROOT; };
+		B245B667B1395893A2FFF3A2 /* UXTrainerWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "UXTrainerWidget.swift"; path = "UXTrainerWidget/UXTrainerWidget.swift"; sourceTree = SOURCE_ROOT; };
+		AB88131129FA1B8213F6E015 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = "Assets.xcassets"; path = "UXTrainerWidget/Assets.xcassets"; sourceTree = SOURCE_ROOT; };
+		AAC6EF7F7AEC925FFFE8B109 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = "Info.plist"; path = "UXTrainer/Info.plist"; sourceTree = SOURCE_ROOT; };
+		2094720D45855E626A5BE4F9 /* UXTrainer.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = "UXTrainer.entitlements"; path = "UXTrainer/UXTrainer.entitlements"; sourceTree = SOURCE_ROOT; };
+		EDB45ABA5990FC759EC7F3D8 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = "Info.plist"; path = "UXTrainerWidget/Info.plist"; sourceTree = SOURCE_ROOT; };
+		E76CAC5963682B7772BD5E82 /* UXTrainerWidget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = "UXTrainerWidget.entitlements"; path = "UXTrainerWidget/UXTrainerWidget.entitlements"; sourceTree = SOURCE_ROOT; };
+		A3B76F8A3C7340C33F8BC790 /* UXTrainer.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = UXTrainer.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		BA7BEDE2CDF89C8F36C52623 /* UXTrainerWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = UXTrainerWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		B94B2BBEC395CAD5D754F865 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DF06AA27DEFD229D9A6F9710 /* UXTrainerCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		63B8F20D065E7DF0A1C22F44 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				34177334575BED48A6FDA651 /* UXTrainerCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		6CFC827E67DCAE34C72B9CED = {
+			isa = PBXGroup;
+			children = (
+				1DF401F405384E02A0BF02D3 /* UXTrainer */,
+				D05D537F53E8289EB1CE1F24 /* UXTrainerWidget */,
+				021F2B7F3E0C61452C987484 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		021F2B7F3E0C61452C987484 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A3B76F8A3C7340C33F8BC790 /* UXTrainer.app */,
+				BA7BEDE2CDF89C8F36C52623 /* UXTrainerWidget.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		1DF401F405384E02A0BF02D3 /* UXTrainer */ = {
+			isa = PBXGroup;
+			children = (
+				5BE4A033417DB4A40EDDC72D /* UXTrainerApp.swift */,
+				EF616061C84439B1F3CEAB92 /* AppState.swift */,
+				7BBFA84CB58780F5232CCE0D /* GlassStyles.swift */,
+				03C79262DBFED26E5D416E01 /* ContentRepository.swift */,
+				2090AF1F1109D37DD0B15F20 /* NotificationService.swift */,
+				20A5031CFF112B1F9F92C957 /* SoundService.swift */,
+				E88F1B1C6AF78C5BB1E1289E /* SpotlightIndexer.swift */,
+				30F7F39F2A327221FB402C8B /* TelegramSyncService.swift */,
+				699295650FAB68F8057783DD /* AvatarView.swift */,
+				83289007F461EF858081FD5F /* AwardMedalView.swift */,
+				3C0B19231AC80FFDE55269EE /* HangingKeglOverlay.swift */,
+				CDD0F0A1DC46CC6D53DD0DA1 /* IllustrationView.swift */,
+				B7420EF3EEF5588BB50C9D62 /* KeglResultScene.swift */,
+				A958F149AB3A3EC2FA119A1B /* ShareCards.swift */,
+				636996F0994F9C281AB56DD3 /* SkillRadarChart.swift */,
+				06E63FC1D9F27BBC61E120A8 /* HomeView.swift */,
+				FA91D4C0095A8D2EB2BDBBA4 /* CalendarView.swift */,
+				B9A8FF71921D95639CD23DFF /* RoadmapView.swift */,
+				1A1B0423DDA84C504EBB29C5 /* TracksView.swift */,
+				CBD5E002365E3E11BB65AF0C /* SearchTabView.swift */,
+				276C1094AC4964B6C9B949C6 /* LessonView.swift */,
+				D43A5359A02F405F499E45FC /* QuizView.swift */,
+				C9A85F1BAE3E7CFF1FD37919 /* OnboardingView.swift */,
+				232075C1969FB724CB0B1736 /* ProfileView.swift */,
+				FB5CEDB2BEB3A241BA169DB7 /* SettingsView.swift */,
+				C4D4DFF9657A1207E4202027 /* Assets.xcassets */,
+				9B10E3B8CC58C3521B4B8781 /* content.json */,
+				36231663B557BE70D8671CC3 /* content.en.json */,
+				98B96007FBD370A4782A12FD /* illustrations.json */,
+				0777D51E58435E420D64C82D /* illustrations.en.json */,
+				AAC6EF7F7AEC925FFFE8B109 /* Info.plist */,
+				2094720D45855E626A5BE4F9 /* UXTrainer.entitlements */,
+			);
+			name = UXTrainer;
+			sourceTree = "<group>";
+		};
+		D05D537F53E8289EB1CE1F24 /* UXTrainerWidget */ = {
+			isa = PBXGroup;
+			children = (
+				B245B667B1395893A2FFF3A2 /* UXTrainerWidget.swift */,
+				AB88131129FA1B8213F6E015 /* Assets.xcassets */,
+				EDB45ABA5990FC759EC7F3D8 /* Info.plist */,
+				E76CAC5963682B7772BD5E82 /* UXTrainerWidget.entitlements */,
+			);
+			name = UXTrainerWidget;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		09BF0555697C4A6991DDA74A /* UXTrainer */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B32609AB0116718037E776D2 /* Build configuration list for PBXNativeTarget "UXTrainer" */;
+			buildPhases = (
+				DC5E3896F0D3EFF42B799260 /* Sources */,
+				B94B2BBEC395CAD5D754F865 /* Frameworks */,
+				E1D2DDA46DC414CA278CFC1C /* Resources */,
+				B6DF7B5F8B5472B2C04BB233 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				750092ABF9B20D84940CDFE7 /* PBXTargetDependency */,
+			);
+			name = UXTrainer;
+			packageProductDependencies = (
+				58C0777EFEE0376875E68902 /* UXTrainerCore */,
+			);
+			productName = UXTrainer;
+			productReference = A3B76F8A3C7340C33F8BC790 /* UXTrainer.app */;
+			productType = "com.apple.product-type.application";
+		};
+		6F7DC75BB0C73ACF798AB496 /* UXTrainerWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DC9CCD46E084765AE74418E6 /* Build configuration list for PBXNativeTarget "UXTrainerWidget" */;
+			buildPhases = (
+				51794DA74A5DB6ECA49425DA /* Sources */,
+				63B8F20D065E7DF0A1C22F44 /* Frameworks */,
+				7262259527D4DCAC0B64B47B /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = UXTrainerWidget;
+			packageProductDependencies = (
+				C7A2F2160F8B22E90390E7D2 /* UXTrainerCore */,
+			);
+			productName = UXTrainerWidget;
+			productReference = BA7BEDE2CDF89C8F36C52623 /* UXTrainerWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		344B47B2155A049866A6648C /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+			};
+			buildConfigurationList = DA4A5A2CC290E9EF8B3973A2 /* Build configuration list for PBXProject "UXTrainer" */;
+			compatibilityVersion = "Xcode 15.0";
+			developmentRegion = ru;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				ru,
+				en,
+				Base,
+			);
+			mainGroup = 6CFC827E67DCAE34C72B9CED;
+			packageReferences = (
+				2E82BDA540BA72ABDA0166F0 /* XCLocalSwiftPackageReference "Packages/UXTrainerCore" */,
+			);
+			productRefGroup = 021F2B7F3E0C61452C987484 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				09BF0555697C4A6991DDA74A /* UXTrainer */,
+				6F7DC75BB0C73ACF798AB496 /* UXTrainerWidget */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		E1D2DDA46DC414CA278CFC1C /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				637C15CCA4F1A13CDD0EBCF0 /* Assets.xcassets */,
+				D520C802000C1635189F7635 /* content.json */,
+				0F2CABE5CFC2B0D7A683E242 /* content.en.json */,
+				5337FD7192B862FFA03D4638 /* illustrations.json */,
+				FDE7516928350120EF71F5A5 /* illustrations.en.json */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7262259527D4DCAC0B64B47B /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				68F6D73DE329509228C0540D /* Assets.xcassets */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		DC5E3896F0D3EFF42B799260 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				36CA1A71330C7D774ED12A70 /* UXTrainerApp.swift */,
+				C25AFACE8F54E9FE0D82842A /* AppState.swift */,
+				1AB9B0D6B962AF5155D3EAA9 /* GlassStyles.swift */,
+				E0A00A84B9FBD57BCFFBCBB7 /* ContentRepository.swift */,
+				891FBF05BC2C54F563F59B03 /* NotificationService.swift */,
+				5D8ABDFDE2194D5880C97001 /* SoundService.swift */,
+				43431D311B4C8F724D5B61C8 /* SpotlightIndexer.swift */,
+				D30CA25785BD9794E88270BE /* TelegramSyncService.swift */,
+				0CBA4EC564F63B5C66CAB942 /* AvatarView.swift */,
+				0DD0E03572FE80A4B364BE8F /* AwardMedalView.swift */,
+				630E1E7BA0A9D6A8DA88028F /* HangingKeglOverlay.swift */,
+				65C1B4DC70E5205211F20089 /* IllustrationView.swift */,
+				A6FD946267BD15AC212DEBA2 /* KeglResultScene.swift */,
+				F3AF2549AB670A6DE9E282F4 /* ShareCards.swift */,
+				8126DFE4708094E861252B2A /* SkillRadarChart.swift */,
+				EB991B5EC88240088D70C680 /* HomeView.swift */,
+				B51FB18B17F45D0E930FADEF /* CalendarView.swift */,
+				1131C8CAC5FE24150A4601FF /* RoadmapView.swift */,
+				9147BDCE6651378EDB36CCAD /* TracksView.swift */,
+				BB31C65009F68A7BC786FB7F /* SearchTabView.swift */,
+				F46786F8008D5165EDF68E1C /* LessonView.swift */,
+				CE2CD304D6FCFB19780B3B44 /* QuizView.swift */,
+				AC192303D0F7AD595AECD12D /* OnboardingView.swift */,
+				7A3088F904E169781883B94B /* ProfileView.swift */,
+				A7B59D8D914DC1B257E4D017 /* SettingsView.swift */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		51794DA74A5DB6ECA49425DA /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CFD1F347A1A15E3271992FEB /* UXTrainerWidget.swift */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		750092ABF9B20D84940CDFE7 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 6F7DC75BB0C73ACF798AB496 /* UXTrainerWidget */;
+			targetProxy = B14A7800EEEE0845ED0FCEAD /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		4DCF70470972D73209CD6825 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MARKETING_VERSION = 1.0.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		0C8BD485E5A53B45C5A48756 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MARKETING_VERSION = 1.0.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		131EA588B4CB2F5F486519C9 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = UXTrainer/UXTrainer.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = UXTrainer/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = design.tyncherov.uxtrainer;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		60F3C2884B284FCFF84C3CDA /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = UXTrainer/UXTrainer.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = UXTrainer/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = design.tyncherov.uxtrainer;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		5F5BBAA85FCF14CD34698344 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = UXTrainerWidget/UXTrainerWidget.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = UXTrainerWidget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = design.tyncherov.uxtrainer.widget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		4DC3ACA8964EB99C26F3B311 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = UXTrainerWidget/UXTrainerWidget.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = UXTrainerWidget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = design.tyncherov.uxtrainer.widget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		DA4A5A2CC290E9EF8B3973A2 /* Build configuration list for PBXProject "UXTrainer" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4DCF70470972D73209CD6825 /* Debug */,
+				0C8BD485E5A53B45C5A48756 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B32609AB0116718037E776D2 /* Build configuration list for PBXNativeTarget "UXTrainer" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				131EA588B4CB2F5F486519C9 /* Debug */,
+				60F3C2884B284FCFF84C3CDA /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		DC9CCD46E084765AE74418E6 /* Build configuration list for PBXNativeTarget "UXTrainerWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5F5BBAA85FCF14CD34698344 /* Debug */,
+				4DC3ACA8964EB99C26F3B311 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		2E82BDA540BA72ABDA0166F0 /* XCLocalSwiftPackageReference "Packages/UXTrainerCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/UXTrainerCore;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		58C0777EFEE0376875E68902 /* UXTrainerCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 2E82BDA540BA72ABDA0166F0 /* XCLocalSwiftPackageReference "Packages/UXTrainerCore" */;
+			productName = UXTrainerCore;
+		};
+		C7A2F2160F8B22E90390E7D2 /* UXTrainerCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 2E82BDA540BA72ABDA0166F0 /* XCLocalSwiftPackageReference "Packages/UXTrainerCore" */;
+			productName = UXTrainerCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 344B47B2155A049866A6648C /* Project object */;
+}

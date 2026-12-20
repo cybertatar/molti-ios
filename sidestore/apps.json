@@ -1,0 +1,50 @@
+{
+  "name": "UX-тренажёр (iOS)",
+  "subtitle": "Бесплатный тренажёр по UX/UI, Figma и гайдлайнам с котом Кеглем",
+  "description": "Официальный SideStore-источник для нативного iOS-клиента UX-тренажёра. 25 тем, 174 урока, 1 586 вопросов, 8 механик, виджет с Кеглем и полная работа оффлайн.",
+  "iconURL": "https://raw.githubusercontent.com/cybertatar/ux-trainer-ios/main/UXTrainer/Assets.xcassets/AppIcon.appiconset/AppIcon.png",
+  "website": "https://t.me/daniiltyncherov",
+  "tintColor": "#2563EB",
+  "featuredApps": [
+    "design.tyncherov.uxtrainer"
+  ],
+  "apps": [
+    {
+      "name": "UX-тренажёр",
+      "bundleIdentifier": "design.tyncherov.uxtrainer",
+      "developerName": "Daniil Tyncherov",
+      "subtitle": "25 тем, 174 урока и 1 586 вопросов по UX/UI оффлайн",
+      "localizedDescription": "Нативный iOS-клиент UX-тренажёра на SwiftUI (RU и EN).\n\nВнутри:\n- 25 тем, 174 урока и 1 586 вопросов с проверенными первоисточниками (NN/g, Apple HIG, Material 3, W3C, Figma Help)\n- 8 интерактивных механик и 613 SVG-иллюстраций\n- 5-ступенчатый Маршрут дизайнера, 6-осевой радар навыков и экзамен по теории на 50 вопросов\n- Интервальное повторение ошибок, календарь, заморозка стрика и 12 коллекционных 3D-наград\n- Синхронизация прогресса с @uxuitrainer_bot в Telegram, звуковая обратная связь, шеринг карточек, виджеты (стрик и календарь) и поиск Spotlight\n\nБесплатно и без рекламы навсегда.",
+      "iconURL": "https://raw.githubusercontent.com/cybertatar/ux-trainer-ios/main/UXTrainer/Assets.xcassets/AppIcon.appiconset/AppIcon.png",
+      "tintColor": "#2563EB",
+      "category": "education",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-20",
+          "localizedDescription": "Первый нативный релиз на SwiftUI: полная двуязычность (RU/EN), онбординг, 3D-награды, звуковые эффекты, два виджета (стрик и календарь), экзамен на 50 вопросов, шеринг карточек и синхронизация с Telegram.",
+          "downloadURL": "https://github.com/cybertatar/ux-trainer-ios/releases/download/v1.0.0/UXTrainer.ipa",
+          "size": 3153337,
+          "minOSVersion": "18.0"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [
+          "com.apple.security.application-groups"
+        ],
+        "privacy": {}
+      }
+    }
+  ],
+  "news": [
+    {
+      "title": "UX-тренажёр вышел на iOS!",
+      "identifier": "release-1-0-0",
+      "caption": "Нативный SwiftUI-клиент на русском и английском с виджетами, 3D-наградами и автообновлением через SideStore.",
+      "date": "2026-12-20",
+      "tintColor": "#2563EB",
+      "appID": "design.tyncherov.uxtrainer",
+      "notify": true
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+name: Release SideStore IPA
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version number without v prefix (e.g. 1.0.0)'
+        required: true
+        default: '1.0.0'
+      notes:
+        description: 'Short release notes for SideStore'
+        required: false
+        default: 'Обновление UX-тренажёра для iOS'
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Determine release version
+        id: ver
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            VERSION="${{ github.event.inputs.version }}"
+            TAG="v${VERSION}"
+            NOTES="${{ github.event.inputs.notes }}"
+          else
+            TAG="${GITHUB_REF_NAME}"
+            VERSION="${TAG#v}"
+            NOTES="Релиз UX-тренажёра ${VERSION} для iOS (SideStore)"
+          fi
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+          echo "notes=${NOTES}" >> "$GITHUB_OUTPUT"
+
+      - name: Run UXTrainerCore unit tests
+        run: |
+          cd Packages/UXTrainerCore
+          swift test
+
+      - name: Build unsigned IPA
+        run: |
+          chmod +x scripts/build-ipa.sh
+          ./scripts/build-ipa.sh
+
+      - name: Measure IPA size
+        id: ipa
+        run: |
+          SIZE=$(stat -f%z build/UXTrainer.ipa)
+          echo "size=${SIZE}" >> "$GITHUB_OUTPUT"
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.ver.outputs.tag }}
+          name: "UX-тренажёр iOS ${{ steps.ver.outputs.version }}"
+          body: ${{ steps.ver.outputs.notes }}
+          files: build/UXTrainer.ipa
+
+      - name: Update SideStore apps.json
+        run: |
+          python3 - << 'PY'
+          import json, os, datetime
+          path = "sidestore/apps.json"
+          with open(path, "r", encoding="utf-8") as f:
+              data = json.load(f)
+
+          version = "${{ steps.ver.outputs.version }}"
+          tag = "${{ steps.ver.outputs.tag }}"
+          notes = "${{ steps.ver.outputs.notes }}"
+          size = int("${{ steps.ipa.outputs.size }}")
+          repo = "${{ github.repository }}"
+          today = datetime.date.today().isoformat()
+
+          entry = {
+              "version": version,
+              "date": today,
+              "localizedDescription": notes,
+              "downloadURL": f"https://github.com/{repo}/releases/download/{tag}/UXTrainer.ipa",
+              "size": size,
+              "minOSVersion": "18.0",
+          }
+
+          versions = [v for v in data["apps"][0]["versions"] if v["version"] != version]
+          versions.insert(0, entry)
+          data["apps"][0]["versions"] = versions
+
+          with open(path, "w", encoding="utf-8") as f:
+              json.dump(data, f, ensure_ascii=False, indent=2)
+              f.write("\n")
+          PY
+
+      - name: Commit updated apps.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add sidestore/apps.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(sidestore): update apps.json for ${{ steps.ver.outputs.tag }}"
+            git push origin HEAD:main
+          fi
