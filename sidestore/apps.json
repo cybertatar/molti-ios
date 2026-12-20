@@ -24,7 +24,7 @@
           "date": "2026-12-20",
           "localizedDescription": "Первый нативный релиз на SwiftUI: полная двуязычность (RU/EN), онбординг, 3D-награды, звуковые эффекты, два виджета (стрик и календарь), экзамен на 50 вопросов, шеринг карточек и синхронизация с Telegram.",
           "downloadURL": "https://github.com/cybertatar/ux-trainer-ios/releases/download/v1.0.0/UXTrainer.ipa",
-          "size": 3153337,
+          "size": 3152836,
           "minOSVersion": "18.0"
         }
       ],
