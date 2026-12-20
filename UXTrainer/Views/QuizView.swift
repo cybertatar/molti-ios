@@ -905,7 +905,8 @@ struct QuizView: View {
                     } label: {
                         Image(systemName: "square.and.arrow.up")
                             .font(.headline)
-                            .frame(width: 48, height: 44)
+                            .frame(width: 32, height: 24)
+                            .padding(.vertical, 6)
                     }
                     .adaptiveGlassButton(prominent: false)
                     .accessibilityLabel(appState.tr("Поделиться результатом", "Share result"))
@@ -917,7 +918,7 @@ struct QuizView: View {
                         } label: {
                             Label(appState.tr("Пройти ещё раз", "Try again"), systemImage: "arrow.counterclockwise")
                                 .font(.headline)
-                                .frame(maxWidth: .infinity)
+                                .frame(maxWidth: .infinity, minHeight: 24)
                                 .padding(.vertical, 6)
                         }
                         .adaptiveGlassButton(prominent: true)
@@ -929,7 +930,7 @@ struct QuizView: View {
                         } label: {
                             Text(appState.tr("Продолжить", "Continue"))
                                 .font(.headline)
-                                .frame(maxWidth: .infinity)
+                                .frame(maxWidth: .infinity, minHeight: 24)
                                 .padding(.vertical, 6)
                         }
                         .adaptiveGlassButton(prominent: true)

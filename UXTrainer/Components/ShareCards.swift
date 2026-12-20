@@ -19,6 +19,7 @@ enum ShareCardRenderer {
     static func render<V: View>(_ view: V, scale: CGFloat = 3.0) -> UIImage? {
         let renderer = ImageRenderer(content: view)
         renderer.scale = scale
+        renderer.isOpaque = true
         return renderer.uiImage
     }
 }
@@ -155,7 +156,6 @@ struct QuizResultShareCard: View {
                 )
             }
         )
-        .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
     }
 
     private func shareStatBox(value: String, label: String) -> some View {
@@ -297,7 +297,6 @@ struct ProfileShareCard: View {
                 )
             }
         )
-        .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
     }
 
     private func profileStat(value: String, label: String) -> some View {
