@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 270" width="920" height="270" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="920" y2="270" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F111A"/>
+      <stop offset="100%" stop-color="#0F1F24"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="920" height="270" rx="24" fill="url(#bg)"/>
+  <rect x="0.75" y="0.75" width="918.5" height="268.5" rx="23.25" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1.5"/>
+
+  <text x="40" y="46" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif" font-size="20" font-weight="700">Альтернатива: AltStore Classic за 3 минуты</text>
+  <text x="40" y="70" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="13.5">Без WireGuard, pairing-файлов и серверов Anisette. Идеально, если Mac или ПК дома в том же Wi-Fi</text>
+
+  <!-- Step 1 -->
+  <g transform="translate(40, 96)">
+    <rect width="260" height="136" rx="16" fill="#16222B" stroke="#10B981" stroke-opacity="0.35"/>
+    <text x="18" y="32" fill="#34D399" font-family="-apple-system, sans-serif" font-size="12" font-weight="700">ШАГ 1 (НА MAC / WINDOWS)</text>
+    <text x="18" y="60" fill="#FFFFFF" font-family="-apple-system, sans-serif" font-size="16" font-weight="700">Поставь AltServer</text>
+    <text x="18" y="84" fill="#CBD5E1" font-family="-apple-system, sans-serif" font-size="13">Скачай с altstore.io, подключи</text>
+    <text x="18" y="103" fill="#CBD5E1" font-family="-apple-system, sans-serif" font-size="13">iPhone кабелем и нажми</text>
+    <text x="18" y="122" fill="#6EE7B7" font-family="-apple-system, sans-serif" font-size="13" font-weight="600">Install AltStore -> твой iPhone</text>
+  </g>
+
+  <path d="M310 164 L334 164 M328 158 L334 164 L328 170" stroke="#64748B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Step 2 -->
+  <g transform="translate(344, 96)">
+    <rect width="260" height="136" rx="16" fill="#16222B" stroke="#FFFFFF" stroke-opacity="0.1"/>
+    <text x="18" y="32" fill="#38BDF8" font-family="-apple-system, sans-serif" font-size="12" font-weight="700">ШАГ 2 (НА IPHONE)</text>
+    <text x="18" y="60" fill="#FFFFFF" font-family="-apple-system, sans-serif" font-size="16" font-weight="700">Добавь наш apps.json</text>
+    <text x="18" y="84" fill="#CBD5E1" font-family="-apple-system, sans-serif" font-size="13">В AltStore: Sources -> + -></text>
+    <text x="18" y="103" fill="#CBD5E1" font-family="-apple-system, sans-serif" font-size="13">вставь ссылку на наш каталог</text>
+    <text x="18" y="122" fill="#7DD3FC" font-family="-apple-system, sans-serif" font-size="13" font-weight="600">и нажми Free на UX-тренажёре</text>
+  </g>
+
+  <path d="M614 164 L638 164 M632 158 L638 164 L632 170" stroke="#64748B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Step 3 -->
+  <g transform="translate(648, 96)">
+    <rect width="232" height="136" rx="16" fill="#16222B" stroke="#FFFFFF" stroke-opacity="0.1"/>
+    <text x="18" y="32" fill="#FBBF24" font-family="-apple-system, sans-serif" font-size="12" font-weight="700">ШАГ 3 (ПО WI-FI)</text>
+    <text x="18" y="60" fill="#FFFFFF" font-family="-apple-system, sans-serif" font-size="16" font-weight="700">Автопродление</text>
+    <text x="18" y="84" fill="#CBD5E1" font-family="-apple-system, sans-serif" font-size="13">Пока комп включён в том же</text>
+    <text x="18" y="103" fill="#CBD5E1" font-family="-apple-system, sans-serif" font-size="13">Wi-Fi, AltStore сам продлевает</text>
+    <text x="18" y="122" fill="#FDE68A" font-family="-apple-system, sans-serif" font-size="13" font-weight="600">сертификат в фоне без кабеля</text>
+  </g>
+</svg>
