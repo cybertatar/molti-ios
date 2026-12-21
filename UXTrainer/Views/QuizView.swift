@@ -854,7 +854,7 @@ struct QuizView: View {
                         .font(.footnote)
                         .foregroundStyle(.secondary)
 
-                        ForEach(mistakes) { mq in
+                        ForEach(mistakes, id: \.id) { mq in
                             let relatedLesson = allLessons.first { l in
                                 l.practice.contains(mq.id) || (l.track == mq.track && l.topics.contains(mq.topic))
                             }
@@ -873,8 +873,9 @@ struct QuizView: View {
                                 }
 
                                 if let lesson = relatedLesson {
+                                    let relatedTrack = appState.content?.bundle.tracks.first { $0.id == lesson.track }
                                     NavigationLink {
-                                        LessonDetailView(lesson: lesson)
+                                        LessonView(lesson: lesson, track: relatedTrack)
                                     } label: {
                                         HStack(spacing: 10) {
                                             Image(systemName: "book.closed.fill")
@@ -899,7 +900,7 @@ struct QuizView: View {
                                     .buttonStyle(.plain)
                                 }
 
-                                ForEach(mq.links) { link in
+                                ForEach(mq.links, id: \.url) { link in
                                     if let url = URL(string: link.url) {
                                         Link(destination: url) {
                                             HStack(spacing: 8) {
@@ -926,14 +927,14 @@ struct QuizView: View {
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
                 } else {
-                    let uniqueLinks = session.questions.flatMap(\.links).reduce(into: [ReferenceLink]()) { acc, item in
+                    let uniqueLinks = session.questions.flatMap(\.links).reduce(into: [SourceLink]()) { acc, item in
                         if !acc.contains(where: { $0.url == item.url }) { acc.append(item) }
                     }.prefix(6)
                     if !uniqueLinks.isEmpty {
                         VStack(alignment: .leading, spacing: 10) {
                             Text(appState.tr("Почитать по теме", "Further reading"))
                                 .font(.headline)
-                            ForEach(Array(uniqueLinks)) { link in
+                            ForEach(Array(uniqueLinks), id: \.url) { link in
                                 if let url = URL(string: link.url) {
                                     Link(destination: url) {
                                         HStack(spacing: 8) {
