@@ -37,7 +37,7 @@
       <text x="20" y="37" fill="#E2E8F0">Можно настроить автопродление в «Командах»</text>
 
       <circle cx="7" cy="59" r="4" fill="#FBBF24"/>
-      <text x="20" y="63" fill="#CBD5E1">Чуть сложнее первый запуск (WireGuard + EMProxy)</text>
+      <text x="20" y="63" fill="#CBD5E1">Первый запуск с WireGuard и EMProxy</text>
     </g>
   </g>
 
@@ -58,7 +58,7 @@
       <text x="20" y="37" fill="#E2E8F0">Ставится за 3 минуты без ошибок Apple</text>
 
       <circle cx="7" cy="59" r="4" fill="#FBBF24"/>
-      <text x="20" y="63" fill="#CBD5E1">Раз в 7 дней нужен включённый Mac/ПК в том же Wi-Fi</text>
+      <text x="20" y="63" fill="#CBD5E1">Раз в 7 дней нужен Mac/ПК в том же Wi-Fi</text>
     </g>
   </g>
 </svg>
