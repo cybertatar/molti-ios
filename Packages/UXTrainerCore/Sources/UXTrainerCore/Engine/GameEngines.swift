@@ -476,42 +476,165 @@ public struct SearchResult: Sendable, Identifiable, Equatable {
 }
 
 public enum SearchEngine {
+    private static let synonymGroups: [[String]] = [
+        ["figma", "фигм"],
+        ["auto layout", "autolayout", "автолейаут", "автолайаут"],
+        ["component", "компонент"],
+        ["variable", "переменн", "вариабл"],
+        ["token", "токен"],
+        ["prototyp", "прототип"],
+        ["responsive", "адаптив", "респонсив"],
+        ["handoff", "хэндофф", "хендофф"],
+        ["wireframe", "вайрфрейм", "варфрейм"],
+        ["flow", "флоу", "юзерфлоу"],
+        ["motion", "моушн", "анимац"],
+        ["wcag", "a11y", "доступност", "вцаг", "всаг"],
+        ["hig", "apple", "ios", "айос", "эппл", "хиг"],
+        ["material", "android", "материал", "андроид"],
+        ["contrast", "контраст"],
+        ["typography", "типографик", "шрифт"],
+        ["heuristic", "nielsen", "эвристик", "нильсен"],
+        ["fitts", "фиттс"],
+        ["hick", "хик"],
+        ["jakob", "якоб"],
+        ["miller", "миллер"],
+        ["gestalt", "гештальт"],
+        ["retention", "ретеншн", "удержан"],
+        ["conversion", "конверс"],
+        ["funnel", "воронка", "воронк"],
+        ["onboarding", "онбординг"],
+        ["skeleton", "скелетон"],
+        ["modal", "модал"],
+        ["sheet", "шторк", "боттомшит"],
+        ["research", "ресёрч", "ресерч", "исследован"],
+        ["usability", "юзабилити"],
+        ["persona", "персон"],
+        ["jtbd", "джтбд"],
+        ["cjm", "сиджейэм", "сжм"],
+        ["whiteboard", "вайтборд"],
+        ["portfolio", "портфолио", "кейс"],
+        ["critique", "review", "критик", "ревью"],
+        ["dark", "темн", "дарк"],
+        ["ai", "ии", "нейросет"],
+        ["prompt", "промпт"],
+        ["brief", "бриф"],
+        ["story", "stories", "стори"],
+        ["diamond", "даймонд", "ромб"],
+        ["design system", "дизайн-систем", "дизайн систем"],
+        ["architecture", "инфоархитектур", "архитектур"],
+        ["writing", "райтинг", "копирайт"],
+    ]
+
+    private static let enLayout = Array("qwertyuiop[]asdfghjkl;'zxcvbnm,.")
+    private static let ruLayout = Array("йцукенгшщзхъфывапролджэячсмитьбю")
+
+    private static func normalize(_ s: String) -> String {
+        s.lowercased().replacingOccurrences(of: "ё", with: "е")
+    }
+
+    private static func flipLayout(_ token: String) -> String? {
+        let enSet = Set(enLayout)
+        let ruSet = Set(ruLayout)
+        let chars = Array(token)
+        let isLat = !chars.isEmpty && chars.allSatisfy { enSet.contains($0) }
+        let isCyr = !chars.isEmpty && chars.allSatisfy { ruSet.contains($0) }
+        guard isLat || isCyr else { return nil }
+        let from = isLat ? enLayout : ruLayout
+        let to = isLat ? ruLayout : enLayout
+        let mapped = String(chars.map { ch -> Character in
+            if let idx = from.firstIndex(of: ch) { return to[idx] }
+            return ch
+        })
+        return mapped == token ? nil : mapped
+    }
+
+    public static func expandToken(_ token: String) -> [String] {
+        var variants: [String] = [token]
+        var seen: Set<String> = [token]
+        if let flipped = flipLayout(token), seen.insert(flipped).inserted {
+            variants.append(flipped)
+        }
+        let seeds = variants
+        for seed in seeds where seed.count >= 2 {
+            for group in synonymGroups {
+                let matched = group.contains { g in
+                    g.count <= 2 ? seed == g : (seed.hasPrefix(g) || g.hasPrefix(seed))
+                }
+                if matched {
+                    for g in group where seen.insert(g).inserted {
+                        variants.append(g)
+                    }
+                }
+            }
+        }
+        return variants
+    }
+
+    private static func hasAny(_ haystack: String, _ needles: [String]) -> Bool {
+        needles.contains { haystack.contains($0) }
+    }
+
     public static func searchLessons(
         query: String,
         bundle: ContentBundle,
-        limit: Int = 25
+        limit: Int = 40
     ) -> [SearchResult] {
-        let trimmed = query.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
-        guard !trimmed.isEmpty else { return [] }
-        let tokens = trimmed.split(separator: " ").map(String.init)
+        let normQuery = normalize(query.trimmingCharacters(in: .whitespacesAndNewlines))
+        guard !normQuery.isEmpty else { return [] }
+        let tokens = normQuery.split(whereSeparator: { $0.isWhitespace }).map(String.init)
+        guard !tokens.isEmpty else { return [] }
+
+        let tokenGroups = tokens.map(expandToken)
         let trackMap = Dictionary(uniqueKeysWithValues: bundle.tracks.map { ($0.id, $0) })
 
         var results: [SearchResult] = []
         for lesson in bundle.lessons {
             guard let track = trackMap[lesson.track] else { continue }
-            var score = 0
-            let title = lesson.title.lowercased()
-            let desc = lesson.description.lowercased()
-            let topics = lesson.topics.joined(separator: " ").lowercased()
-            let takeaways = lesson.takeaways.joined(separator: " ").lowercased()
-            let trackTitle = track.title.lowercased()
+            let title = normalize(lesson.title)
+            let desc = normalize(lesson.description)
+            let topics = normalize(lesson.topics.joined(separator: " "))
+            let trackTitle = normalize(track.title)
 
-            var matchedAll = true
-            for token in tokens {
-                var tokenScore = 0
-                if title.contains(token) { tokenScore += 10 }
-                if topics.contains(token) { tokenScore += 6 }
-                if trackTitle.contains(token) { tokenScore += 5 }
-                if desc.contains(token) { tokenScore += 4 }
-                if takeaways.contains(token) { tokenScore += 3 }
-                if tokenScore == 0 {
-                    matchedAll = false
-                    break
+            var headingChunks: [String] = []
+            var bodyChunks: [String] = []
+            for block in lesson.blocks {
+                switch block {
+                case .heading(let t):
+                    headingChunks.append(t)
+                case .term(let term, let t):
+                    headingChunks.append(term)
+                    bodyChunks.append(t)
+                case .paragraph(let t), .life(let t):
+                    bodyChunks.append(t)
+                case .list(let items):
+                    bodyChunks.append(contentsOf: items)
+                case .image(_, let caption):
+                    bodyChunks.append(caption)
+                case .compare(_, _, let caption):
+                    bodyChunks.append(caption)
                 }
-                score += tokenScore
+            }
+            bodyChunks.append(contentsOf: lesson.takeaways)
+
+            let headingsNorm = normalize(headingChunks.joined(separator: " "))
+            let bodyNorm = normalize(bodyChunks.joined(separator: " "))
+            let allNorm = "\(title) \(desc) \(topics) \(trackTitle) \(headingsNorm) \(bodyNorm)"
+
+            guard tokenGroups.allSatisfy({ hasAny(allNorm, $0) }) else { continue }
+
+            var score = 0
+            if title.contains(normQuery) { score += 16 }
+            if title.hasPrefix(normQuery) { score += 8 }
+            for group in tokenGroups {
+                if hasAny(title, group) { score += 10 }
+                if hasAny(topics, group) { score += 6 }
+                if hasAny(desc, group) { score += 5 }
+                if hasAny(headingsNorm, group) { score += 4 }
+                if hasAny(trackTitle, group) { score += 3 }
+                if hasAny(bodyNorm, group) { score += 1 }
             }
 
-            if matchedAll && score > 0 {
+            if score > 0 {
                 results.append(SearchResult(id: lesson.id, lesson: lesson, track: track, score: score))
             }
         }

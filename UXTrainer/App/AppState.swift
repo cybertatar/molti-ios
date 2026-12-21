@@ -250,6 +250,9 @@ final class AppState {
                 Haptics.select()
             }
             syncWidgetAndNotifications()
+            if isTelegramLinked {
+                Task { await syncWithTelegram(silent: true) }
+            }
         }
     }
 
@@ -261,6 +264,9 @@ final class AppState {
                 SoundService.shared.play(.lessonRead)
             }
             syncWidgetAndNotifications()
+            if isTelegramLinked {
+                Task { await syncWithTelegram(silent: true) }
+            }
         }
     }
 

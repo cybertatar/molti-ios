@@ -385,6 +385,11 @@ private struct TelegramSyncSettingsView: View {
                         }
                     }
                     .disabled(appState.isSyncing)
+                } footer: {
+                    if let err = appState.syncError {
+                        Text(err)
+                            .foregroundStyle(BrandPalette.coral)
+                    }
                 }
 
                 Section {
@@ -392,7 +397,7 @@ private struct TelegramSyncSettingsView: View {
                         Task { await appState.unlinkTelegram() }
                     } label: {
                         HStack(spacing: 12) {
-                            SettingsIconBadge(systemName: "link.badge.minus", color: BrandPalette.coral)
+                            SettingsIconBadge(systemName: "rectangle.portrait.and.arrow.right", color: BrandPalette.coral)
                             Text(appState.tr("Отвязать Telegram", "Unlink Telegram"))
                         }
                     }

@@ -838,6 +838,127 @@ struct QuizView: View {
                     .surfaceCard(cornerRadius: 20)
                 }
 
+                // Study links & authoritative primary source articles (matching Mini App)
+                let mistakes: [Question] = session.questions.enumerated().compactMap { idx, q in
+                    (idx < results.count && !results[idx]) ? q : nil
+                }
+                let allLessons = appState.content?.bundle.lessons ?? []
+                if !mistakes.isEmpty {
+                    VStack(alignment: .leading, spacing: 10) {
+                        Text(appState.tr("Что подтянуть", "What to review"))
+                            .font(.headline)
+                        Text(appState.tr(
+                            "Эти вопросы вернутся на повторение завтра. Пока можно открыть урок или первоисточник.",
+                            "These questions will return for review tomorrow. Read the lesson or original source below."
+                        ))
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+
+                        ForEach(mistakes) { mq in
+                            let relatedLesson = allLessons.first { l in
+                                l.practice.contains(mq.id) || (l.track == mq.track && l.topics.contains(mq.topic))
+                            }
+                            VStack(alignment: .leading, spacing: 10) {
+                                Text(mq.topic)
+                                    .font(.caption.weight(.semibold))
+                                    .foregroundStyle(.secondary)
+                                    .padding(.horizontal, 10)
+                                    .padding(.vertical, 4)
+                                    .background(Color.primary.opacity(0.06), in: Capsule())
+
+                                if !mq.summary.isEmpty {
+                                    Text(mq.summary)
+                                        .font(.subheadline)
+                                        .foregroundStyle(.primary)
+                                }
+
+                                if let lesson = relatedLesson {
+                                    NavigationLink {
+                                        LessonDetailView(lesson: lesson)
+                                    } label: {
+                                        HStack(spacing: 10) {
+                                            Image(systemName: "book.closed.fill")
+                                                .foregroundStyle(BrandPalette.accent)
+                                            VStack(alignment: .leading, spacing: 2) {
+                                                Text(appState.tr("Урок в учебнике", "Handbook lesson"))
+                                                    .font(.caption2.weight(.semibold))
+                                                    .foregroundStyle(.secondary)
+                                                Text(lesson.title)
+                                                    .font(.subheadline.weight(.semibold))
+                                                    .foregroundStyle(.primary)
+                                                    .multilineTextAlignment(.leading)
+                                            }
+                                            Spacer()
+                                            Image(systemName: "chevron.right")
+                                                .font(.caption.weight(.semibold))
+                                                .foregroundStyle(.tertiary)
+                                        }
+                                        .padding(12)
+                                        .background(BrandPalette.accent.opacity(0.10), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                                    }
+                                    .buttonStyle(.plain)
+                                }
+
+                                ForEach(mq.links) { link in
+                                    if let url = URL(string: link.url) {
+                                        Link(destination: url) {
+                                            HStack(spacing: 8) {
+                                                Text(link.title)
+                                                    .font(.footnote.weight(.medium))
+                                                    .foregroundStyle(BrandPalette.accent)
+                                                    .multilineTextAlignment(.leading)
+                                                Spacer()
+                                                Image(systemName: "arrow.up.right.square")
+                                                    .font(.footnote)
+                                                    .foregroundStyle(BrandPalette.accent)
+                                            }
+                                            .padding(.horizontal, 12)
+                                            .padding(.vertical, 10)
+                                            .background(Color.primary.opacity(0.05), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                                        }
+                                    }
+                                }
+                            }
+                            .padding(14)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .surfaceCard(cornerRadius: 20)
+                        }
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                } else {
+                    let uniqueLinks = session.questions.flatMap(\.links).reduce(into: [ReferenceLink]()) { acc, item in
+                        if !acc.contains(where: { $0.url == item.url }) { acc.append(item) }
+                    }.prefix(6)
+                    if !uniqueLinks.isEmpty {
+                        VStack(alignment: .leading, spacing: 10) {
+                            Text(appState.tr("Почитать по теме", "Further reading"))
+                                .font(.headline)
+                            ForEach(Array(uniqueLinks)) { link in
+                                if let url = URL(string: link.url) {
+                                    Link(destination: url) {
+                                        HStack(spacing: 8) {
+                                            Text(link.title)
+                                                .font(.footnote.weight(.medium))
+                                                .foregroundStyle(BrandPalette.accent)
+                                                .multilineTextAlignment(.leading)
+                                            Spacer()
+                                            Image(systemName: "arrow.up.right.square")
+                                                .font(.footnote)
+                                                .foregroundStyle(BrandPalette.accent)
+                                        }
+                                        .padding(.horizontal, 12)
+                                        .padding(.vertical, 10)
+                                        .background(Color.primary.opacity(0.05), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                                    }
+                                }
+                            }
+                        }
+                        .padding(14)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .surfaceCard(cornerRadius: 20)
+                    }
+                }
+
                 if case .diagnostic = session.mode, let bundle = appState.content?.bundle {
                     let summary = DiagnosticEngine.score(
                         bundle: bundle,
