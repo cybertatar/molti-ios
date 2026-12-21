@@ -152,7 +152,7 @@
 Чтобы сертификат никогда не протухал через 7 дней, сделай за 1 минуту ночную автоматизацию в стандартном приложении **«Команды» (Shortcuts)** на iPhone:
 
 <p align="center">
-  <img src="docs/images/shortcuts-automation.svg" alt="Автоматизация в Командах iOS" width="100%" />
+  <img src="docs/images/shortcuts-automation-v2.svg" alt="Автоматизация в Командах iOS" width="100%" />
 </p>
 
 1. Открой **«Команды»** -> вкладка **Автоматизация** -> **`+`**.
