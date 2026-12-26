@@ -1,29 +1,29 @@
 {
-  "name": "UX-тренажёр (iOS)",
-  "subtitle": "Бесплатный тренажёр по UX/UI, Figma и гайдлайнам с котом Кеглем",
-  "description": "Официальный SideStore-источник для нативного iOS-клиента UX-тренажёра. 25 тем, 174 урока, 1 586 вопросов, 8 механик, виджет с Кеглем и полная работа оффлайн.",
-  "iconURL": "https://raw.githubusercontent.com/cybertatar/ux-trainer-ios/main/UXTrainer/Assets.xcassets/AppIcon.appiconset/AppIcon.png",
-  "website": "https://t.me/daniiltyncherov",
+  "name": "Molti (iOS)",
+  "subtitle": "Бесплатный тренажёр по UX/UI и QA с Мольти",
+  "description": "Официальный SideStore-источник для нативного iOS-клиента Molti. 37 тем (25 UX/UI + 12 QA), 226 уроков, 2 300+ вопросов, 8 механик, виджеты с Мольти и полная работа оффлайн.",
+  "iconURL": "https://raw.githubusercontent.com/cybertatar/molti-ios/main/UXTrainer/Assets.xcassets/AppIcon.appiconset/AppIcon.png",
+  "website": "https://t.me/moltiapp_bot",
   "tintColor": "#2563EB",
   "featuredApps": [
-    "design.tyncherov.uxtrainer"
+    "design.tyncherov.molti"
   ],
   "apps": [
     {
-      "name": "UX-тренажёр",
-      "bundleIdentifier": "design.tyncherov.uxtrainer",
+      "name": "Molti",
+      "bundleIdentifier": "design.tyncherov.molti",
       "developerName": "Daniil Tyncherov",
-      "subtitle": "25 тем, 174 урока и 1 586 вопросов по UX/UI оффлайн",
-      "localizedDescription": "Нативный iOS-клиент UX-тренажёра на SwiftUI (RU и EN).\n\nВнутри:\n- 25 тем, 174 урока и 1 586 вопросов с проверенными первоисточниками (NN/g, Apple HIG, Material 3, W3C, Figma Help)\n- 8 интерактивных механик и 613 SVG-иллюстраций\n- 5-ступенчатый Маршрут дизайнера, 6-осевой радар навыков и экзамен по теории на 50 вопросов\n- Интервальное повторение ошибок, календарь, заморозка стрика и 12 коллекционных 3D-наград\n- Синхронизация прогресса с @uxuitrainer_bot в Telegram, звуковая обратная связь, шеринг карточек, виджеты (стрик и календарь) и поиск Spotlight\n\nБесплатно и без рекламы навсегда.",
-      "iconURL": "https://raw.githubusercontent.com/cybertatar/ux-trainer-ios/main/UXTrainer/Assets.xcassets/AppIcon.appiconset/AppIcon.png",
+      "subtitle": "37 тем, 226 уроков и 2 300+ вопросов по UX/UI и QA оффлайн",
+      "localizedDescription": "Нативный iOS-клиент Molti на SwiftUI (RU и EN).\n\nВнутри:\n- 37 тем (25 UX/UI и 12 QA), 226 уроков и 2 300+ вопросов с проверенными первоисточниками (NN/g, Apple HIG, Material 3, W3C, Figma Help, ISTQB)\n- 8 интерактивных механик и 613+ SVG-иллюстраций\n- 5-ступенчатый маршрут, 6-осевой радар навыков и экзамен по выбранной профессии\n- Интервальное повторение ошибок, календарь, заморозка стрика и 12 коллекционных 3D-наград\n- Анимированный маскот Мольти, пасхалка на Dynamic Island, синхронизация прогресса с @moltiapp_bot, шеринг карточек, виджеты (стрик и календарь) и поиск Spotlight\n\nБесплатно и без рекламы навсегда.",
+      "iconURL": "https://raw.githubusercontent.com/cybertatar/molti-ios/main/UXTrainer/Assets.xcassets/AppIcon.appiconset/AppIcon.png",
       "tintColor": "#2563EB",
       "category": "education",
       "versions": [
         {
-          "version": "1.0.0",
-          "date": "2026-12-20",
-          "localizedDescription": "Первый нативный релиз на SwiftUI: полная двуязычность (RU/EN), онбординг, 3D-награды, звуковые эффекты, два виджета (стрик и календарь), экзамен на 50 вопросов, шеринг карточек и синхронизация с Telegram.",
-          "downloadURL": "https://github.com/cybertatar/ux-trainer-ios/releases/download/v1.0.0/UXTrainer.ipa",
+          "version": "2.0.0",
+          "date": "2026-12-26",
+          "localizedDescription": "Релиз Molti 2.0: две профессии (UX/UI и QA), новый анимированный маскот Мольти, пасхалка на Dynamic Island, сбалансированная длина вариантов ответов, синхронизация с @moltiapp_bot.",
+          "downloadURL": "https://github.com/cybertatar/molti-ios/releases/download/v2.0.0/Molti.ipa",
           "size": 3152799,
           "minOSVersion": "18.0"
         }
@@ -38,12 +38,12 @@
   ],
   "news": [
     {
-      "title": "UX-тренажёр вышел на iOS!",
-      "identifier": "release-1-0-0",
-      "caption": "Нативный SwiftUI-клиент на русском и английском с виджетами, 3D-наградами и автообновлением через SideStore.",
-      "date": "2026-12-20",
+      "title": "Molti 2.0 вышел на iOS!",
+      "identifier": "release-2-0-0",
+      "caption": "UX/UI + QA, новый маскот Мольти, Liquid Glass, виджеты, 3D-награды и автообновление через SideStore.",
+      "date": "2026-12-26",
       "tintColor": "#2563EB",
-      "appID": "design.tyncherov.uxtrainer",
+      "appID": "design.tyncherov.molti",
       "notify": true
     }
   ]

@@ -10,7 +10,7 @@
   <rect x="0.75" y="0.75" width="918.5" height="354.5" rx="23.25" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1.5"/>
 
   <text x="40" y="46" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif" font-size="20" font-weight="700">Автопродление сертификата в «Командах» (Shortcuts)</text>
-  <text x="40" y="70" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="13.5">Настраивается за 1 минуту, дальше iPhone сам продлевает UX-тренажёр каждую ночь</text>
+  <text x="40" y="70" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="13.5">Настраивается за 1 минуту, дальше iPhone сам продлевает Molti каждую ночь</text>
 
   <!-- Left Trigger card -->
   <g transform="translate(40, 96)">
