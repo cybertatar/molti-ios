@@ -30,19 +30,19 @@ enum NotificationService {
         let isEn = languageCode == "en"
         let content = UNMutableNotificationContent()
         if dueReviews > 0 {
-            content.title = isEn ? "Kegle is waiting for review" : "Кегль ждёт на повторение"
+            content.title = isEn ? "Molti is waiting for review" : "Мольти ждёт на повторение"
             content.body = isEn
                 ? "You have \(dueReviews) questions due for review. Five minutes to keep your streak safe!"
                 : "Накопилось \(dueReviews) вопросов в очереди повторения. Пять минут, и стрик в безопасности!"
         } else if streakDays > 0 {
             content.title = isEn ? "Keep your \(streakDays)-day streak alive" : "Не дай стрику сгореть (\(streakDays) дн.)"
             content.body = isEn
-                ? "Drop in for 5 quick UX questions to extend your streak."
-                : "Загляни на 5 коротких вопросов по UX, чтобы продлить серию."
+                ? "Drop in for 5 quick questions to extend your streak."
+                : "Загляни на 5 коротких вопросов, чтобы продлить серию."
         } else {
-            content.title = isEn ? "Time for a quick UX warm-up" : "Время короткой UX-разминки"
+            content.title = isEn ? "Time for a quick warm-up" : "Время короткой разминки"
             content.body = isEn
-                ? "5 quick questions take a couple of minutes and sharpen your design eye."
+                ? "5 quick questions take a couple of minutes and keep your skills sharp."
                 : "5 вопросов займут пару минут, а навык закрепится надолго."
         }
         content.sound = .default

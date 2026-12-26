@@ -119,7 +119,7 @@ struct KeglStreakWidgetView: View {
                 smallView
             }
         }
-        .widgetURL(URL(string: "uxtrainer://daily"))
+        .widgetURL(URL(string: "molti://daily"))
         .containerBackground(for: .widget) {
             if renderingMode == .accented {
                 Color.clear
@@ -148,7 +148,6 @@ struct KeglStreakWidgetView: View {
             // Top: Kegle + Freeze pill
             HStack(alignment: .top) {
                 Image("KeglMint")
-                    .interpolation(.none)
                     .resizable()
                     .widgetAccentedRenderingMode(.desaturated)
                     .scaledToFit()
@@ -233,7 +232,6 @@ struct KeglStreakWidgetView: View {
         return HStack(spacing: 14) {
             VStack(alignment: .leading, spacing: 6) {
                 Image("KeglMint")
-                    .interpolation(.none)
                     .resizable()
                     .widgetAccentedRenderingMode(.desaturated)
                     .scaledToFit()
@@ -374,7 +372,7 @@ struct ActivityCalendarWidgetView: View {
                     Text(WidgetPalette.monthTitle(for: entry.date, lang: lang))
                         .font(.headline.weight(.bold))
                         .foregroundStyle(.primary)
-                    Text(isEn ? "UX Trainer" : "UX-тренажёр")
+                    Text("Molti")
                         .font(.caption2.weight(.medium))
                         .foregroundStyle(.secondary)
                 }
@@ -481,7 +479,6 @@ struct ActivityCalendarWidgetView: View {
                 }
 
                 Image("KeglMint")
-                    .interpolation(.none)
                     .resizable()
                     .widgetAccentedRenderingMode(.desaturated)
                     .scaledToFit()
@@ -489,7 +486,7 @@ struct ActivityCalendarWidgetView: View {
                     .clipShape(RoundedRectangle(cornerRadius: 7, style: .continuous))
             }
         }
-        .widgetURL(URL(string: "uxtrainer://calendar"))
+        .widgetURL(URL(string: "molti://calendar"))
         .containerBackground(for: .widget) {
             if renderingMode == .accented {
                 Color.clear
@@ -578,7 +575,7 @@ struct KeglStreakWidget: Widget {
         StaticConfiguration(kind: kind, provider: UXTrainerWidgetProvider()) { entry in
             KeglStreakWidgetView(entry: entry)
         }
-        .configurationDisplayName(AppLanguage.system.resolvedCode == "en" ? "Streak & Kegle" : "Стрик и Кегль")
+        .configurationDisplayName(AppLanguage.system.resolvedCode == "en" ? "Streak & Molti" : "Стрик и Мольти")
         .description(AppLanguage.system.resolvedCode == "en"
             ? "Your streak, freezes, and daily goal progress."
             : "Твой стрик, заморозки и прогресс цели на день.")

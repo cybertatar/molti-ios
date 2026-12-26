@@ -4,7 +4,7 @@
 <dict>
 	<key>com.apple.security.application-groups</key>
 	<array>
-		<string>group.design.tyncherov.uxtrainer</string>
+		<string>group.design.tyncherov.molti</string>
 	</array>
 </dict>
 </plist>

@@ -350,7 +350,11 @@ struct HomeView: View {
     // MARK: - Exam Milestone Event Card (Distinct Section)
 
     private var examEventCard: some View {
-        Button {
+        let profLabel = appState.progress.profession == .qa ? "QA" : "UX"
+        let trackCount = appState.content?.bundle.tracks.count ?? 25
+        let axisCount = appState.content?.bundle.diagnosticAxes.count ?? 6
+
+        return Button {
             Haptics.tap()
             appState.showExamIntroSheet = true
         } label: {
@@ -366,10 +370,10 @@ struct HomeView: View {
                     }
 
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(appState.tr("Экзамен по теории UX", "UX Theory Exam"))
+                        Text(appState.tr("Экзамен по теории \(profLabel)", "\(profLabel) Theory Exam"))
                             .font(AppFont.cardTitle)
                             .foregroundStyle(.primary)
-                        Text(appState.tr("Все 25 тем и радар по 6 осям", "All 25 topics and 6-axis radar"))
+                        Text(appState.tr("Все \(trackCount) тем и радар по \(axisCount) осям", "All \(trackCount) topics and \(axisCount)-axis radar"))
                             .font(.caption)
                             .foregroundStyle(.secondary)
                             .lineLimit(1)

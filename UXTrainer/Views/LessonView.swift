@@ -201,6 +201,9 @@ struct LessonView: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .glassCard(cornerRadius: 18, tint: BrandPalette.indigo)
 
+        case .think(let question, let answer):
+            ThinkBlockCard(question: question, answer: answer, lang: appState.lang)
+
         case .image(let key, let caption):
             VStack(alignment: .leading, spacing: 8) {
                 if let ill = appState.content?.illustrations[key] {
@@ -250,5 +253,55 @@ struct LessonView: View {
             .padding(12)
             .surfaceCard(cornerRadius: 22)
         }
+    }
+}
+
+private struct ThinkBlockCard: View {
+    let question: String
+    let answer: String
+    let lang: String
+
+    @State private var revealed = false
+
+    private func tr(_ ru: String, _ en: String) -> String {
+        lang == "en" ? en : ru
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Label(tr("На подумать", "Pause & think"), systemImage: "brain.head.profile")
+                .font(.caption.weight(.bold))
+                .foregroundStyle(BrandPalette.accent)
+
+            markdownText(question)
+                .font(.subheadline.weight(.medium))
+                .lineSpacing(3)
+
+            Button {
+                Haptics.tap()
+                withAnimation(.snappy(duration: 0.25)) {
+                    revealed.toggle()
+                }
+            } label: {
+                Text(revealed ? tr("Скрыть ответ", "Hide answer") : tr("Показать ответ", "Show answer"))
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(BrandPalette.accent)
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 7)
+                    .background(BrandPalette.accent.opacity(0.14), in: Capsule())
+            }
+            .buttonStyle(.plain)
+
+            if revealed {
+                markdownText(answer)
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .lineSpacing(3)
+                    .transition(.opacity.combined(with: .move(edge: .top)))
+            }
+        }
+        .padding(14)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .glassCard(cornerRadius: 18, tint: BrandPalette.accent)
     }
 }

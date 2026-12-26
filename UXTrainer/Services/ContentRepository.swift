@@ -2,6 +2,7 @@ import Foundation
 import UXTrainerCore
 
 struct LoadedContent: Sendable {
+    let fullBundle: ContentBundle
     let bundle: ContentBundle
     let illustrations: [String: Illustration]
     let trackById: [String: Track]
@@ -10,7 +11,7 @@ struct LoadedContent: Sendable {
 }
 
 enum ContentRepository {
-    static func loadBundled(languageCode: String = "ru") throws -> LoadedContent {
+    static func loadBundled(languageCode: String = "ru", profession: ProfessionId = .ux) throws -> LoadedContent {
         let contentName = languageCode == "en" ? "content.en" : "content"
         let illName = languageCode == "en" ? "illustrations.en" : "illustrations"
 
@@ -30,12 +31,14 @@ enum ContentRepository {
         }
 
         let contentData = try Data(contentsOf: contentURL)
-        let bundle = try JSONDecoder().decode(ContentBundle.self, from: contentData)
+        let fullBundle = try JSONDecoder().decode(ContentBundle.self, from: contentData)
+        let bundle = fullBundle.scoped(to: profession)
 
         let illData = try Data(contentsOf: illustrationsURL)
         let illustrations = try JSONDecoder().decode([String: Illustration].self, from: illData)
 
         return LoadedContent(
+            fullBundle: fullBundle,
             bundle: bundle,
             illustrations: illustrations,
             trackById: Dictionary(uniqueKeysWithValues: bundle.tracks.map { ($0.id, $0) }),

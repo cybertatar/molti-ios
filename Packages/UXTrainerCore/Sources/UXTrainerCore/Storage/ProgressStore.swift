@@ -122,16 +122,28 @@ public actor ProgressStore {
         return progress
     }
 
+    public func setProfession(_ profession: ProfessionId) throws -> UserProgress {
+        progress.profession = profession
+        try persist()
+        return progress
+    }
+
     public func updateDisplayName(_ name: String) throws -> UserProgress {
         progress.displayName = name.trimmingCharacters(in: .whitespacesAndNewlines)
         try persist()
         return progress
     }
 
-    public func completeOnboarding(displayName: String, avatar: String, dailyGoal: Int) throws -> UserProgress {
+    public func completeOnboarding(
+        displayName: String,
+        avatar: String,
+        dailyGoal: Int,
+        profession: ProfessionId = .ux
+    ) throws -> UserProgress {
         progress.displayName = displayName.trimmingCharacters(in: .whitespacesAndNewlines)
         progress.keglAvatar = avatar
         progress.streak.dailyGoal = max(1, min(30, dailyGoal))
+        progress.profession = profession
         progress.hasCompletedOnboarding = true
         try persist()
         return progress
@@ -160,10 +172,14 @@ public actor ProgressStore {
         answers: [String: AnswerState],
         readLessons: [String],
         dailyHistory: [String: DayActivity],
+        profession: ProfessionId? = nil,
         syncedAt: Date = .now
     ) throws -> UserProgress {
         progress.telegramFirstName = firstName
         progress.telegramUsername = username
+        if let profession {
+            progress.profession = profession
+        }
         progress.lastSyncedAt = syncedAt
 
         for (qid, remote) in answers {

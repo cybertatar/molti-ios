@@ -12,12 +12,13 @@ struct ProfileView: View {
     @State private var shareImage: UIImage? = nil
     @State private var showShareSheet: Bool = false
     @State private var inspectedAward: Achievement? = nil
+    @State private var showProfessionPicker: Bool = false
 
     private let avatars = [
-        ("KeglMint", "Мята", "Mint"),
-        ("KeglBlue", "Синий", "Blue"),
-        ("KeglYellow", "Жёлтый", "Yellow"),
-        ("KeglNight", "Зима", "Winter"),
+        ("KeglMint", "Дизайнер", "Designer"),
+        ("KeglBlue", "Меломан", "Beats"),
+        ("KeglYellow", "Сыщик", "Detective"),
+        ("KeglNight", "Космос", "Cosmic"),
     ]
 
     var body: some View {
@@ -28,6 +29,7 @@ struct ProfileView: View {
                 ScrollView {
                     VStack(spacing: 16) {
                         headerSummaryCard
+                        professionCard
                         statsSummaryStrip
                         awardsSection
                         radarCard
@@ -84,8 +86,8 @@ struct ProfileView: View {
                     ShareSheetView(items: [
                         img,
                         appState.tr(
-                            "Мой профиль в UX-тренажёре: стрик \(appState.progress.streak.current) дн., точность \(appState.overallAccuracyPct)%",
-                            "My UX Trainer profile: \(appState.progress.streak.current)-day streak, \(appState.overallAccuracyPct)% accuracy"
+                            "Мой профиль в Molti: стрик \(appState.progress.streak.current) дн., точность \(appState.overallAccuracyPct)%",
+                            "My Molti profile: \(appState.progress.streak.current)-day streak, \(appState.overallAccuracyPct)% accuracy"
                         ),
                     ])
                 }
@@ -163,6 +165,59 @@ struct ProfileView: View {
         }
         .padding(16)
         .surfaceCard(cornerRadius: 22)
+    }
+
+    private var professionCard: some View {
+        let items = appState.content?.fullBundle.professions ?? ProfessionCatalogItem.fallback
+        let activeItem = items.first { $0.id == appState.progress.profession.rawValue } ?? items[0]
+
+        return VStack(spacing: 12) {
+            Button {
+                Haptics.tap()
+                withAnimation(.snappy(duration: 0.25)) {
+                    showProfessionPicker.toggle()
+                }
+            } label: {
+                HStack(spacing: 12) {
+                    Text(activeItem.emoji)
+                        .font(.title3)
+                        .frame(width: 40, height: 40)
+                        .background(BrandPalette.accent.opacity(0.14), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(appState.tr("Направление", "Learning track"))
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                        Text(activeItem.title(lang: appState.lang))
+                            .font(.subheadline.weight(.bold))
+                            .foregroundStyle(.primary)
+                    }
+                    Spacer()
+                    Text(showProfessionPicker ? appState.tr("Скрыть", "Hide") : appState.tr("Сменить", "Switch"))
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(BrandPalette.accent)
+                }
+            }
+            .buttonStyle(.plain)
+
+            if showProfessionPicker {
+                ProfessionGridView(
+                    items: items,
+                    selected: appState.progress.profession,
+                    lang: appState.lang,
+                    compact: true,
+                    onSelect: { prof in
+                        Task {
+                            await appState.setProfession(prof)
+                            withAnimation(.snappy(duration: 0.2)) {
+                                showProfessionPicker = false
+                            }
+                        }
+                    }
+                )
+            }
+        }
+        .padding(14)
+        .surfaceCard(cornerRadius: 20)
     }
 
     private var statsSummaryStrip: some View {
@@ -488,9 +543,8 @@ struct ProfileView: View {
                     } label: {
                         VStack(spacing: 6) {
                             Image(asset)
-                                .interpolation(.none)
                                 .resizable()
-                                .scaledToFit()
+                                .scaledToFill()
                                 .frame(width: 54, height: 54)
                                 .clipShape(Circle())
                                 .overlay(

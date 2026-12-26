@@ -1,25 +1,92 @@
 import Foundation
 
+public enum ProfessionId: String, Codable, Sendable, Hashable, CaseIterable, Identifiable {
+    case ux
+    case qa
+
+    public var id: String { rawValue }
+}
+
+public struct ProfessionCatalogItem: Codable, Sendable, Identifiable, Hashable {
+    public let id: String
+    public let titleRu: String
+    public let titleEn: String
+    public let subtitleRu: String
+    public let subtitleEn: String
+    public let emoji: String
+    public let available: Bool
+
+    public func title(lang: String) -> String {
+        lang == "en" ? titleEn : titleRu
+    }
+
+    public func subtitle(lang: String) -> String {
+        lang == "en" ? subtitleEn : subtitleRu
+    }
+
+    public static let fallback: [ProfessionCatalogItem] = [
+        .init(id: "ux", titleRu: "UX/UI-дизайнер", titleEn: "UX/UI Designer", subtitleRu: "25 тем · 174 урока", subtitleEn: "25 topics · 174 lessons", emoji: "🎨", available: true),
+        .init(id: "qa", titleRu: "QA-инженер", titleEn: "QA Engineer", subtitleRu: "12 тем · 52 урока", subtitleEn: "12 topics · 52 lessons", emoji: "🧪", available: true),
+        .init(id: "frontend", titleRu: "Frontend", titleEn: "Frontend", subtitleRu: "HTML, CSS, React", subtitleEn: "HTML, CSS, React", emoji: "💻", available: false),
+        .init(id: "backend", titleRu: "Backend", titleEn: "Backend", subtitleRu: "API, БД, архитектура", subtitleEn: "API, DB, architecture", emoji: "⚙️", available: false),
+        .init(id: "mobile", titleRu: "Mobile-разраб.", titleEn: "Mobile Dev", subtitleRu: "iOS и Android", subtitleEn: "iOS & Android", emoji: "📱", available: false),
+        .init(id: "analyst", titleRu: "Аналитик данных", titleEn: "Data Analyst", subtitleRu: "SQL, метрики, A/B", subtitleEn: "SQL, metrics, A/B", emoji: "📊", available: false),
+        .init(id: "pm", titleRu: "Продакт-менеджер", titleEn: "Product Manager", subtitleRu: "Discovery и рост", subtitleEn: "Discovery & growth", emoji: "🧭", available: false),
+        .init(id: "devops", titleRu: "DevOps", titleEn: "DevOps", subtitleRu: "CI/CD, Docker, K8s", subtitleEn: "CI/CD, Docker, K8s", emoji: "🚀", available: false),
+    ]
+}
+
 public struct ContentBundle: Codable, Sendable {
     public let version: Int
     public let exportedAt: String
+    public let professions: [ProfessionCatalogItem]?
     public let sections: [SectionDef]
     public let tracks: [Track]
     public let roadmapStages: [RoadmapStage]
+    public let roadmapStagesByProfession: [String: [RoadmapStage]]?
     public let diagnosticAxes: [DiagnosticAxisDef]
+    public let diagnosticAxesByProfession: [String: [DiagnosticAxisDef]]?
     public let diagnosticBuckets: [DiagnosticBucket]
+    public let diagnosticBucketsByProfession: [String: [DiagnosticBucket]]?
     public let lessons: [Lesson]
     public let questions: [Question]
+
+    public func scoped(to profession: ProfessionId) -> ContentBundle {
+        let key = profession.rawValue
+        let scopedTracks = tracks.filter { ($0.profession ?? "ux") == key }
+        let trackIds = Set(scopedTracks.map(\.id))
+        let scopedSections = sections.filter { ($0.profession ?? "ux") == key }
+        let scopedLessons = lessons.filter { trackIds.contains($0.track) }
+        let scopedQuestions = questions.filter { trackIds.contains($0.track) }
+
+        return ContentBundle(
+            version: version,
+            exportedAt: exportedAt,
+            professions: professions,
+            sections: scopedSections,
+            tracks: scopedTracks,
+            roadmapStages: roadmapStagesByProfession?[key] ?? roadmapStages,
+            roadmapStagesByProfession: roadmapStagesByProfession,
+            diagnosticAxes: diagnosticAxesByProfession?[key] ?? diagnosticAxes,
+            diagnosticAxesByProfession: diagnosticAxesByProfession,
+            diagnosticBuckets: diagnosticBucketsByProfession?[key] ?? diagnosticBuckets,
+            diagnosticBucketsByProfession: diagnosticBucketsByProfession,
+            lessons: scopedLessons,
+            questions: scopedQuestions
+        )
+    }
 }
 
 public struct SectionDef: Codable, Sendable, Identifiable, Hashable {
     public let id: String
+    public let profession: String?
     public let title: String
     public let tracks: [String]
 }
 
 public struct Track: Codable, Sendable, Identifiable, Hashable {
     public let id: String
+    public let profession: String?
     public let title: String
     public let description: String
     public let art: String
@@ -58,11 +125,12 @@ public enum LessonBlock: Codable, Sendable, Hashable {
     case list([String])
     case life(String)
     case term(term: String, text: String)
+    case think(question: String, answer: String)
     case image(image: String, caption: String)
     case compare(bad: String, good: String, caption: String)
 
     private enum CodingKeys: String, CodingKey {
-        case type, text, items, term, image, caption, bad, good
+        case type, text, items, term, question, answer, image, caption, bad, good
     }
 
     public init(from decoder: Decoder) throws {
@@ -81,6 +149,11 @@ public enum LessonBlock: Codable, Sendable, Hashable {
             self = .term(
                 term: try c.decode(String.self, forKey: .term),
                 text: try c.decode(String.self, forKey: .text)
+            )
+        case "think":
+            self = .think(
+                question: try c.decode(String.self, forKey: .question),
+                answer: try c.decode(String.self, forKey: .answer)
             )
         case "image":
             self = .image(
@@ -117,6 +190,10 @@ public enum LessonBlock: Codable, Sendable, Hashable {
             try c.encode("term", forKey: .type)
             try c.encode(term, forKey: .term)
             try c.encode(text, forKey: .text)
+        case .think(let question, let answer):
+            try c.encode("think", forKey: .type)
+            try c.encode(question, forKey: .question)
+            try c.encode(answer, forKey: .answer)
         case .image(let image, let caption):
             try c.encode("image", forKey: .type)
             try c.encode(image, forKey: .image)
@@ -151,6 +228,8 @@ public struct Lesson: Codable, Sendable, Identifiable, Hashable {
                 words += items.reduce(0) { $0 + $1.split(separator: " ").count }
             case .term(let term, let text):
                 words += term.split(separator: " ").count + text.split(separator: " ").count
+            case .think(let question, let answer):
+                words += question.split(separator: " ").count + answer.split(separator: " ").count
             case .image(_, let caption), .compare(_, _, let caption):
                 words += caption.split(separator: " ").count + 15
             }

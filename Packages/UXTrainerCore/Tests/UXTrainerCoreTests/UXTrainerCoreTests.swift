@@ -70,17 +70,32 @@ struct UXTrainerCoreTests {
 
         let contentData = try Data(contentsOf: contentURL)
         let bundle = try JSONDecoder().decode(ContentBundle.self, from: contentData)
-        #expect(bundle.tracks.count == 25)
-        #expect(bundle.lessons.count == 174)
-        #expect(bundle.questions.count == 1586)
+        #expect(bundle.tracks.count == 37)
+        #expect(bundle.lessons.count == 226)
+        #expect(bundle.questions.count == 2322)
         #expect(bundle.roadmapStages.count == 5)
         #expect(bundle.diagnosticAxes.count == 6)
 
+        let ux = bundle.scoped(to: .ux)
+        #expect(ux.tracks.count == 25)
+        #expect(ux.lessons.count == 174)
+        #expect(ux.questions.count == 1586)
+        #expect(ux.roadmapStages.count == 5)
+        #expect(ux.diagnosticAxes.count == 6)
+
+        let qa = bundle.scoped(to: .qa)
+        #expect(qa.tracks.count == 12)
+        #expect(qa.lessons.count == 52)
+        #expect(qa.questions.count == 736)
+        #expect(qa.roadmapStages.count == 5)
+        #expect(qa.diagnosticAxes.count == 6)
+        #expect(!SearchEngine.searchLessons(query: "ISTQB", bundle: qa).isEmpty)
+
         let illData = try Data(contentsOf: illustrationsURL)
         let illustrations = try JSONDecoder().decode([String: Illustration].self, from: illData)
-        #expect(illustrations.count >= 600)
+        #expect(illustrations.count >= 700)
 
-        let results = SearchEngine.searchLessons(query: "фиттс", bundle: bundle)
+        let results = SearchEngine.searchLessons(query: "фиттс", bundle: ux)
         #expect(!results.isEmpty)
     }
 
@@ -98,17 +113,27 @@ struct UXTrainerCoreTests {
 
         let contentData = try Data(contentsOf: contentURL)
         let bundle = try JSONDecoder().decode(ContentBundle.self, from: contentData)
-        #expect(bundle.tracks.count == 25)
-        #expect(bundle.lessons.count == 174)
-        #expect(bundle.questions.count == 1586)
+        #expect(bundle.tracks.count == 37)
+        #expect(bundle.lessons.count == 226)
+        #expect(bundle.questions.count == 2322)
         #expect(bundle.roadmapStages.count == 5)
         #expect(bundle.diagnosticAxes.count == 6)
 
+        let ux = bundle.scoped(to: .ux)
+        #expect(ux.tracks.count == 25)
+        #expect(ux.lessons.count == 174)
+        #expect(ux.questions.count == 1586)
+
+        let qa = bundle.scoped(to: .qa)
+        #expect(qa.tracks.count == 12)
+        #expect(qa.lessons.count == 52)
+        #expect(qa.questions.count == 736)
+
         let illData = try Data(contentsOf: illustrationsURL)
         let illustrations = try JSONDecoder().decode([String: Illustration].self, from: illData)
-        #expect(illustrations.count >= 600)
+        #expect(illustrations.count >= 700)
 
-        let results = SearchEngine.searchLessons(query: "Fitts", bundle: bundle)
+        let results = SearchEngine.searchLessons(query: "Fitts", bundle: ux)
         #expect(!results.isEmpty)
     }
 }

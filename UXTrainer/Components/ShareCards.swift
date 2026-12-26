@@ -55,12 +55,11 @@ struct QuizResultShareCard: View {
             HStack {
                 HStack(spacing: 8) {
                     Image("KeglMint")
-                        .interpolation(.none)
                         .resizable()
                         .scaledToFit()
                         .frame(width: 28, height: 28)
                         .clipShape(RoundedRectangle(cornerRadius: 7, style: .continuous))
-                    Text(isEn ? "UX Trainer" : "UX-тренажёр")
+                    Text("Molti")
                         .font(.subheadline.weight(.bold))
                         .foregroundStyle(.white)
                 }
@@ -136,7 +135,7 @@ struct QuizResultShareCard: View {
                     Text(userName)
                         .font(.subheadline.weight(.bold))
                         .foregroundStyle(.white)
-                    Text("@uxuitrainer_bot")
+                    Text("@moltiapp_bot")
                         .font(.caption2)
                         .foregroundStyle(Color.white.opacity(0.55))
                 }
@@ -270,16 +269,15 @@ struct ProfileShareCard: View {
             // Brand signature
             HStack {
                 Image("KeglMint")
-                    .interpolation(.none)
                     .resizable()
                     .scaledToFit()
                     .frame(width: 24, height: 24)
                     .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
-                Text(isEn ? "UX Trainer iOS" : "UX-тренажёр iOS")
+                Text("Molti iOS")
                     .font(.caption.weight(.bold))
                     .foregroundStyle(.white)
                 Spacer()
-                Text("@uxuitrainer_bot")
+                Text("@moltiapp_bot")
                     .font(.caption2)
                     .foregroundStyle(Color.white.opacity(0.55))
             }

@@ -63,6 +63,7 @@ struct RemoteStreakDTO: Codable, Sendable {
 struct RemoteSyncResponse: Codable, Sendable {
     let firstName: String?
     let username: String?
+    let profession: String?
     let streak: RemoteStreakDTO
     let answers: [String: AnswerState]
     let readLessons: [String]
@@ -76,6 +77,7 @@ private struct SyncRequestBody: Codable, Sendable {
     let streakCurrent: Int
     let streakBest: Int
     let lastActiveDate: String?
+    let profession: String
 }
 
 enum TelegramSyncError: LocalizedError {
@@ -93,8 +95,8 @@ enum TelegramSyncError: LocalizedError {
 }
 
 enum TelegramSyncService {
-    static let baseURL = URL(string: "https://ux-quiz.tyncherovmail.workers.dev")!
-    static let botLinkURL = URL(string: "https://t.me/uxuitrainer_bot?start=ios_link")!
+    static let baseURL = URL(string: "https://molti.tyncherov.workers.dev")!
+    static let botLinkURL = URL(string: "https://t.me/moltiapp_bot?start=ios_link")!
 
     static func exchange(code: String) async throws -> ExchangeCodeResponse {
         var req = URLRequest(url: baseURL.appendingPathComponent("api/ios/exchange"))
@@ -128,7 +130,8 @@ enum TelegramSyncService {
             dailyHistory: progress.dailyHistory,
             streakCurrent: progress.streak.current,
             streakBest: progress.streak.best,
-            lastActiveDate: progress.streak.lastActiveDate
+            lastActiveDate: progress.streak.lastActiveDate,
+            profession: progress.profession.rawValue
         )
         req.httpBody = try JSONEncoder().encode(payload)
 
@@ -143,6 +146,16 @@ enum TelegramSyncService {
             throw TelegramSyncError.network("Ошибка синхронизации (\(http.statusCode)).")
         }
         return try JSONDecoder().decode(RemoteSyncResponse.self, from: data)
+    }
+
+    static func updateProfession(_ profession: String, token: String) async {
+        var req = URLRequest(url: baseURL.appendingPathComponent("api/profession"))
+        req.httpMethod = "POST"
+        req.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        req.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
+        let body: [String: Any] = ["profession": profession, "completeOnboarding": true]
+        req.httpBody = try? JSONSerialization.data(withJSONObject: body)
+        _ = try? await URLSession.shared.data(for: req)
     }
 
     static func logout(token: String) async {

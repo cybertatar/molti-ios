@@ -163,6 +163,7 @@ public struct UserProgress: Codable, Sendable, Equatable {
     public var hasCompletedOnboarding: Bool
     public var appearance: AppAppearance
     public var language: AppLanguage
+    public var profession: ProfessionId
     public var perfectQuizStreak: Int
     public var bestPerfectQuizStreak: Int
     public var completedQuizzesCount: Int
@@ -186,6 +187,7 @@ public struct UserProgress: Codable, Sendable, Equatable {
         hasCompletedOnboarding: Bool = false,
         appearance: AppAppearance = .system,
         language: AppLanguage = .system,
+        profession: ProfessionId = .ux,
         perfectQuizStreak: Int = 0,
         bestPerfectQuizStreak: Int = 0,
         completedQuizzesCount: Int = 0,
@@ -208,6 +210,7 @@ public struct UserProgress: Codable, Sendable, Equatable {
         self.hasCompletedOnboarding = hasCompletedOnboarding
         self.appearance = appearance
         self.language = language
+        self.profession = profession
         self.perfectQuizStreak = perfectQuizStreak
         self.bestPerfectQuizStreak = bestPerfectQuizStreak
         self.completedQuizzesCount = completedQuizzesCount
@@ -220,7 +223,7 @@ public struct UserProgress: Codable, Sendable, Equatable {
     private enum CodingKeys: String, CodingKey {
         case answers, readLessons, streak, dailyHistory, lastDiagnostic
         case remindersEnabled, reminderHour, reminderMinute, soundsEnabled, keglAvatar
-        case displayName, hasCompletedOnboarding, appearance, language
+        case displayName, hasCompletedOnboarding, appearance, language, profession
         case perfectQuizStreak, bestPerfectQuizStreak, completedQuizzesCount, perfectQuizzesCount
         case telegramFirstName, telegramUsername, lastSyncedAt
     }
@@ -241,6 +244,7 @@ public struct UserProgress: Codable, Sendable, Equatable {
         hasCompletedOnboarding = try c.decodeIfPresent(Bool.self, forKey: .hasCompletedOnboarding) ?? (!answers.isEmpty || !readLessons.isEmpty)
         appearance = try c.decodeIfPresent(AppAppearance.self, forKey: .appearance) ?? .system
         language = try c.decodeIfPresent(AppLanguage.self, forKey: .language) ?? .system
+        profession = try c.decodeIfPresent(ProfessionId.self, forKey: .profession) ?? .ux
         perfectQuizStreak = try c.decodeIfPresent(Int.self, forKey: .perfectQuizStreak) ?? 0
         bestPerfectQuizStreak = try c.decodeIfPresent(Int.self, forKey: .bestPerfectQuizStreak) ?? 0
         completedQuizzesCount = try c.decodeIfPresent(Int.self, forKey: .completedQuizzesCount) ?? 0
@@ -265,7 +269,7 @@ public struct WidgetSnapshot: Codable, Sendable, Equatable {
     public let languageCode: String
     public let updatedAt: Date
 
-    public static let appGroupIdentifier = "group.design.tyncherov.uxtrainer"
+    public static let appGroupIdentifier = "group.design.tyncherov.molti"
     public static let storageKey = "uxtrainer.widget.snapshot.v1"
 
     public init(

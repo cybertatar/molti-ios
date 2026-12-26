@@ -719,7 +719,7 @@ struct QuizView: View {
             case .fair:
                 return appState.tr("Удовлетворительно", "Fair result")
             case .poor:
-                return appState.tr("Кегль расстроен...", "Kegle is disappointed...")
+                return appState.tr("Мольти верит в реванш", "Molti wants a rematch")
             }
         }()
 
@@ -727,8 +727,8 @@ struct QuizView: View {
             switch grade {
             case .excellent:
                 return appState.tr(
-                    "Кегль в восторге и уже несёт клубок. Отличное владение темой!",
-                    "Kegle is thrilled and already chasing the yarn. Strong mastery!"
+                    "Мольти светится от радости! Отличное владение темой.",
+                    "Molti is glowing with pride! Strong mastery of the topic."
                 )
             case .good:
                 return appState.tr(
@@ -742,17 +742,17 @@ struct QuizView: View {
                 )
             case .poor:
                 return appState.tr(
-                    "Миска пуста, а сложные вопросы просят реванша. Попробуем ещё раз?",
-                    "The bowl is empty and those tricky questions want a rematch. Try again?"
+                    "Сложные вопросы попались, ничего страшного. Заглянем в уроки и возьмём реванш?",
+                    "Tricky questions showed up, no worries. Let's check the lessons and take a rematch?"
                 )
             }
         }()
 
         return ScrollView {
             VStack(spacing: 16) {
-                // Animated pixel-art mascot stage + clear percentage grade badge
+                // Live animated Molti reaction stage + clear percentage grade badge
                 VStack(spacing: 12) {
-                    KeglResultScene(isSuccess: isGood, isPerfect: isPerfect)
+                    KeglResultScene(isSuccess: isGood, isPerfect: isPerfect, pct: pct)
 
                     HStack(spacing: 8) {
                         Text(grade.title(lang: appState.lang))
@@ -996,8 +996,8 @@ struct QuizView: View {
                 ShareSheetView(items: [
                     img,
                     appState.tr(
-                        "Мой результат в UX-тренажёре: \(pct)% (\(grade.title(lang: appState.lang)))",
-                        "My UX Trainer score: \(pct)% (\(grade.title(lang: appState.lang)))"
+                        "Мой результат в Molti: \(pct)% (\(grade.title(lang: appState.lang)))",
+                        "My Molti score: \(pct)% (\(grade.title(lang: appState.lang)))"
                     ),
                 ])
             }

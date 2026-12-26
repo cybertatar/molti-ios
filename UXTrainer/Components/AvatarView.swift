@@ -45,7 +45,6 @@ struct AvatarView: View {
                     .scaledToFill()
             } else {
                 Image(avatarKey == "custom" ? "KeglMint" : avatarKey)
-                    .interpolation(.none)
                     .resizable()
                     .scaledToFill()
             }

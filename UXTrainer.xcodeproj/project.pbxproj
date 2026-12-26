@@ -20,6 +20,7 @@
 		630E1E7BA0A9D6A8DA88028F /* HangingKeglOverlay.swift */ = {isa = PBXBuildFile; fileRef = 3C0B19231AC80FFDE55269EE /* HangingKeglOverlay.swift */; };
 		65C1B4DC70E5205211F20089 /* IllustrationView.swift */ = {isa = PBXBuildFile; fileRef = CDD0F0A1DC46CC6D53DD0DA1 /* IllustrationView.swift */; };
 		A6FD946267BD15AC212DEBA2 /* KeglResultScene.swift */ = {isa = PBXBuildFile; fileRef = B7420EF3EEF5588BB50C9D62 /* KeglResultScene.swift */; };
+		3BA672076E63F683B47B202C /* MoltiView.swift */ = {isa = PBXBuildFile; fileRef = B9A01688FCB23FCB042BB4EE /* MoltiView.swift */; };
 		F3AF2549AB670A6DE9E282F4 /* ShareCards.swift */ = {isa = PBXBuildFile; fileRef = A958F149AB3A3EC2FA119A1B /* ShareCards.swift */; };
 		8126DFE4708094E861252B2A /* SkillRadarChart.swift */ = {isa = PBXBuildFile; fileRef = 636996F0994F9C281AB56DD3 /* SkillRadarChart.swift */; };
 		EB991B5EC88240088D70C680 /* HomeView.swift */ = {isa = PBXBuildFile; fileRef = 06E63FC1D9F27BBC61E120A8 /* HomeView.swift */; };
@@ -37,6 +38,7 @@
 		0F2CABE5CFC2B0D7A683E242 /* content.en.json */ = {isa = PBXBuildFile; fileRef = 36231663B557BE70D8671CC3 /* content.en.json */; };
 		5337FD7192B862FFA03D4638 /* illustrations.json */ = {isa = PBXBuildFile; fileRef = 98B96007FBD370A4782A12FD /* illustrations.json */; };
 		FDE7516928350120EF71F5A5 /* illustrations.en.json */ = {isa = PBXBuildFile; fileRef = 0777D51E58435E420D64C82D /* illustrations.en.json */; };
+		A2148FCDB16EBE155605F3AD /* molti */ = {isa = PBXBuildFile; fileRef = F325AA0315E0F19727C67265 /* molti */; };
 		CFD1F347A1A15E3271992FEB /* UXTrainerWidget.swift */ = {isa = PBXBuildFile; fileRef = B245B667B1395893A2FFF3A2 /* UXTrainerWidget.swift */; };
 		68F6D73DE329509228C0540D /* Assets.xcassets */ = {isa = PBXBuildFile; fileRef = AB88131129FA1B8213F6E015 /* Assets.xcassets */; };
 		DF06AA27DEFD229D9A6F9710 /* UXTrainerCore in Frameworks */ = {isa = PBXBuildFile; productRef = 58C0777EFEE0376875E68902 /* UXTrainerCore */; };
@@ -82,6 +84,7 @@
 		3C0B19231AC80FFDE55269EE /* HangingKeglOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "HangingKeglOverlay.swift"; path = "UXTrainer/Components/HangingKeglOverlay.swift"; sourceTree = SOURCE_ROOT; };
 		CDD0F0A1DC46CC6D53DD0DA1 /* IllustrationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "IllustrationView.swift"; path = "UXTrainer/Components/IllustrationView.swift"; sourceTree = SOURCE_ROOT; };
 		B7420EF3EEF5588BB50C9D62 /* KeglResultScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "KeglResultScene.swift"; path = "UXTrainer/Components/KeglResultScene.swift"; sourceTree = SOURCE_ROOT; };
+		B9A01688FCB23FCB042BB4EE /* MoltiView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "MoltiView.swift"; path = "UXTrainer/Components/MoltiView.swift"; sourceTree = SOURCE_ROOT; };
 		A958F149AB3A3EC2FA119A1B /* ShareCards.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ShareCards.swift"; path = "UXTrainer/Components/ShareCards.swift"; sourceTree = SOURCE_ROOT; };
 		636996F0994F9C281AB56DD3 /* SkillRadarChart.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SkillRadarChart.swift"; path = "UXTrainer/Components/SkillRadarChart.swift"; sourceTree = SOURCE_ROOT; };
 		06E63FC1D9F27BBC61E120A8 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "HomeView.swift"; path = "UXTrainer/Views/HomeView.swift"; sourceTree = SOURCE_ROOT; };
@@ -99,6 +102,7 @@
 		36231663B557BE70D8671CC3 /* content.en.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = "content.en.json"; path = "UXTrainer/Resources/content.en.json"; sourceTree = SOURCE_ROOT; };
 		98B96007FBD370A4782A12FD /* illustrations.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = "illustrations.json"; path = "UXTrainer/Resources/illustrations.json"; sourceTree = SOURCE_ROOT; };
 		0777D51E58435E420D64C82D /* illustrations.en.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = "illustrations.en.json"; path = "UXTrainer/Resources/illustrations.en.json"; sourceTree = SOURCE_ROOT; };
+		F325AA0315E0F19727C67265 /* molti */ = {isa = PBXFileReference; lastKnownFileType = folder; name = "molti"; path = "UXTrainer/Resources/molti"; sourceTree = SOURCE_ROOT; };
 		B245B667B1395893A2FFF3A2 /* UXTrainerWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "UXTrainerWidget.swift"; path = "UXTrainerWidget/UXTrainerWidget.swift"; sourceTree = SOURCE_ROOT; };
 		AB88131129FA1B8213F6E015 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = "Assets.xcassets"; path = "UXTrainerWidget/Assets.xcassets"; sourceTree = SOURCE_ROOT; };
 		AAC6EF7F7AEC925FFFE8B109 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = "Info.plist"; path = "UXTrainer/Info.plist"; sourceTree = SOURCE_ROOT; };
@@ -163,6 +167,7 @@
 				3C0B19231AC80FFDE55269EE /* HangingKeglOverlay.swift */,
 				CDD0F0A1DC46CC6D53DD0DA1 /* IllustrationView.swift */,
 				B7420EF3EEF5588BB50C9D62 /* KeglResultScene.swift */,
+				B9A01688FCB23FCB042BB4EE /* MoltiView.swift */,
 				A958F149AB3A3EC2FA119A1B /* ShareCards.swift */,
 				636996F0994F9C281AB56DD3 /* SkillRadarChart.swift */,
 				06E63FC1D9F27BBC61E120A8 /* HomeView.swift */,
@@ -180,6 +185,7 @@
 				36231663B557BE70D8671CC3 /* content.en.json */,
 				98B96007FBD370A4782A12FD /* illustrations.json */,
 				0777D51E58435E420D64C82D /* illustrations.en.json */,
+				F325AA0315E0F19727C67265 /* molti */,
 				AAC6EF7F7AEC925FFFE8B109 /* Info.plist */,
 				2094720D45855E626A5BE4F9 /* UXTrainer.entitlements */,
 			);
@@ -285,6 +291,7 @@
 				0F2CABE5CFC2B0D7A683E242 /* content.en.json */,
 				5337FD7192B862FFA03D4638 /* illustrations.json */,
 				FDE7516928350120EF71F5A5 /* illustrations.en.json */,
+				A2148FCDB16EBE155605F3AD /* molti */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -316,6 +323,7 @@
 				630E1E7BA0A9D6A8DA88028F /* HangingKeglOverlay.swift */,
 				65C1B4DC70E5205211F20089 /* IllustrationView.swift */,
 				A6FD946267BD15AC212DEBA2 /* KeglResultScene.swift */,
+				3BA672076E63F683B47B202C /* MoltiView.swift */,
 				F3AF2549AB670A6DE9E282F4 /* ShareCards.swift */,
 				8126DFE4708094E861252B2A /* SkillRadarChart.swift */,
 				EB991B5EC88240088D70C680 /* HomeView.swift */,
@@ -392,7 +400,7 @@
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = UXTrainer/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
-				PRODUCT_BUNDLE_IDENTIFIER = design.tyncherov.uxtrainer;
+				PRODUCT_BUNDLE_IDENTIFIER = design.tyncherov.molti;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
@@ -409,7 +417,7 @@
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = UXTrainer/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
-				PRODUCT_BUNDLE_IDENTIFIER = design.tyncherov.uxtrainer;
+				PRODUCT_BUNDLE_IDENTIFIER = design.tyncherov.molti;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
@@ -425,7 +433,7 @@
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = UXTrainerWidget/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
-				PRODUCT_BUNDLE_IDENTIFIER = design.tyncherov.uxtrainer.widget;
+				PRODUCT_BUNDLE_IDENTIFIER = design.tyncherov.molti.widget;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -441,7 +449,7 @@
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = UXTrainerWidget/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
-				PRODUCT_BUNDLE_IDENTIFIER = design.tyncherov.uxtrainer.widget;
+				PRODUCT_BUNDLE_IDENTIFIER = design.tyncherov.molti.widget;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";

@@ -68,7 +68,10 @@ final class AppState {
             self.progress = normalized
             SoundService.shared.isEnabled = normalized.soundsEnabled
 
-            let loaded = try ContentRepository.loadBundled(languageCode: normalized.language.resolvedCode)
+            let loaded = try ContentRepository.loadBundled(
+                languageCode: normalized.language.resolvedCode,
+                profession: normalized.profession
+            )
             self.content = loaded
             self.isBootstrapped = true
 
@@ -158,7 +161,7 @@ final class AppState {
         let trimmed = progress.displayName.trimmingCharacters(in: .whitespacesAndNewlines)
         if !trimmed.isEmpty { return trimmed }
         if let tg = progress.telegramFirstName, !tg.isEmpty { return tg }
-        return tr("Профиль", "Profile")
+        return tr("Гость", "Guest")
     }
 
     var totalActiveDays: Int {
@@ -283,16 +286,48 @@ final class AppState {
         }
     }
 
-    func completeOnboarding(displayName: String, avatar: String, dailyGoal: Int) async {
+    func completeOnboarding(
+        displayName: String,
+        avatar: String,
+        dailyGoal: Int,
+        profession: ProfessionId = .ux
+    ) async {
         Haptics.milestone()
         SoundService.shared.play(.lessonComplete)
         if let updated = try? await store.completeOnboarding(
             displayName: displayName,
             avatar: avatar,
-            dailyGoal: dailyGoal
+            dailyGoal: dailyGoal,
+            profession: profession
         ) {
             progress = updated
+            if let loaded = try? ContentRepository.loadBundled(
+                languageCode: updated.language.resolvedCode,
+                profession: updated.profession
+            ) {
+                content = loaded
+                SpotlightIndexer.indexLessons(loaded.bundle.lessons, trackById: loaded.trackById)
+            }
             syncWidgetAndNotifications()
+        }
+    }
+
+    func setProfession(_ profession: ProfessionId) async {
+        guard profession != progress.profession else { return }
+        Haptics.select()
+        if let updated = try? await store.setProfession(profession) {
+            progress = updated
+            if let loaded = try? ContentRepository.loadBundled(
+                languageCode: updated.language.resolvedCode,
+                profession: updated.profession
+            ) {
+                content = loaded
+                SpotlightIndexer.indexLessons(loaded.bundle.lessons, trackById: loaded.trackById)
+            }
+            syncWidgetAndNotifications()
+            if let token = KeychainTokenStore.load() {
+                Task { await TelegramSyncService.updateProfession(profession.rawValue, token: token) }
+            }
         }
     }
 
@@ -364,7 +399,10 @@ final class AppState {
         Haptics.select()
         if let updated = try? await store.updateLanguage(language) {
             progress = updated
-            if let loaded = try? ContentRepository.loadBundled(languageCode: updated.language.resolvedCode) {
+            if let loaded = try? ContentRepository.loadBundled(
+                languageCode: updated.language.resolvedCode,
+                profession: updated.profession
+            ) {
                 content = loaded
                 SpotlightIndexer.indexLessons(loaded.bundle.lessons, trackById: loaded.trackById)
             }
@@ -396,7 +434,7 @@ final class AppState {
     }
 
     func handleURL(_ url: URL) {
-        guard url.scheme == "uxtrainer" else { return }
+        guard url.scheme == "molti" || url.scheme == "uxtrainer" else { return }
         if url.host == "review" {
             startReviewSession()
         } else if url.host == "daily" {
@@ -447,7 +485,9 @@ final class AppState {
         }
 
         do {
+            let prevProfession = progress.profession
             let remote = try await TelegramSyncService.sync(progress: progress, token: token)
+            let remoteProfession = remote.profession.flatMap { ProfessionId(rawValue: $0) }
             if let merged = try? await store.applyRemoteSync(
                 firstName: remote.firstName,
                 username: remote.username,
@@ -457,9 +497,18 @@ final class AppState {
                 freezesAvailable: remote.streak.freezesAvailable,
                 answers: remote.answers,
                 readLessons: remote.readLessons,
-                dailyHistory: remote.dailyHistory
+                dailyHistory: remote.dailyHistory,
+                profession: remoteProfession
             ) {
                 progress = merged
+                if merged.profession != prevProfession,
+                   let loaded = try? ContentRepository.loadBundled(
+                       languageCode: merged.language.resolvedCode,
+                       profession: merged.profession
+                   ) {
+                    content = loaded
+                    SpotlightIndexer.indexLessons(loaded.bundle.lessons, trackById: loaded.trackById)
+                }
                 syncWidgetAndNotifications()
             }
             if !silent { Haptics.success() }

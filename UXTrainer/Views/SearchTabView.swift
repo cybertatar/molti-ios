@@ -6,6 +6,30 @@ struct SearchTabView: View {
     @AppStorage("uxtrainer.recent_searches") private var recentRaw: String = ""
 
     private var suggestions: [String] {
+        if appState.progress.profession == .qa {
+            if appState.isEn {
+                return [
+                    "ISTQB",
+                    "Bug report",
+                    "HTTP",
+                    "SQL",
+                    "DevTools",
+                    "Git",
+                    "OWASP",
+                    "Playwright",
+                ]
+            }
+            return [
+                "ISTQB",
+                "Баг-репорт",
+                "HTTP",
+                "SQL",
+                "DevTools",
+                "Git",
+                "OWASP",
+                "Playwright",
+            ]
+        }
         if appState.isEn {
             return [
                 "Fitts's Law",
@@ -30,14 +54,26 @@ struct SearchTabView: View {
         ]
     }
 
-    private let featuredTrackIds: [(id: String, tint: Color)] = [
-        ("heuristics", BrandPalette.accent),
-        ("ux-laws", BrandPalette.indigo),
-        ("hig", BrandPalette.ice),
-        ("wcag", BrandPalette.success),
-        ("figma-auto-layout", BrandPalette.amber),
-        ("dark-patterns", BrandPalette.coral),
-    ]
+    private var featuredTrackIds: [(id: String, tint: Color)] {
+        if appState.progress.profession == .qa {
+            return [
+                ("qa-fundamentals", BrandPalette.accent),
+                ("qa-test-design", BrandPalette.indigo),
+                ("qa-api-testing", BrandPalette.ice),
+                ("qa-sql-db", BrandPalette.success),
+                ("qa-security", BrandPalette.coral),
+                ("qa-automation", BrandPalette.amber),
+            ]
+        }
+        return [
+            ("heuristics", BrandPalette.accent),
+            ("ux-laws", BrandPalette.indigo),
+            ("hig", BrandPalette.ice),
+            ("wcag", BrandPalette.success),
+            ("figma-auto-layout", BrandPalette.amber),
+            ("dark-patterns", BrandPalette.coral),
+        ]
+    }
 
     private var recentQueries: [String] {
         recentRaw.split(separator: "|").map(String.init).filter { !$0.isEmpty }

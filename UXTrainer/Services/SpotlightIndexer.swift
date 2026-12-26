@@ -14,7 +14,7 @@ enum SpotlightIndexer {
             let trackTitle = trackById[lesson.track]?.title ?? lesson.track
             attr.title = lesson.title
             attr.contentDescription = "\(trackTitle): \(lesson.description)"
-            attr.keywords = [trackTitle] + lesson.topics + ["UX", "UI", "Кегль", "UX-тренажёр"]
+            attr.keywords = [trackTitle] + lesson.topics + ["Molti", "Мольти", "UX", "UI", "QA"]
 
             return CSSearchableItem(
                 uniqueIdentifier: "\(lessonPrefix)\(lesson.id)",

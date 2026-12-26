@@ -198,14 +198,14 @@ struct SettingsView: View {
                         .tint(.primary)
                     }
 
-                    if let botURL = URL(string: "https://t.me/uxuitrainer_bot") {
+                    if let botURL = URL(string: "https://t.me/moltiapp_bot") {
                         Link(destination: botURL) {
                             HStack(spacing: 12) {
                                 TelegramBadge(size: 30, cornerRadius: 7)
                                 VStack(alignment: .leading, spacing: 2) {
                                     Text(appState.tr("Мини-апп в Telegram", "Telegram Mini App"))
                                         .foregroundStyle(Color(.label))
-                                    Text("@uxuitrainer_bot")
+                                    Text("@moltiapp_bot")
                                         .font(.caption)
                                         .foregroundStyle(Color(.secondaryLabel))
                                 }
@@ -271,7 +271,6 @@ struct SettingsView: View {
                 Section {
                     VStack(spacing: 6) {
                         Image("KeglMint")
-                            .interpolation(.none)
                             .resizable()
                             .scaledToFit()
                             .frame(width: 44, height: 44)
@@ -281,7 +280,7 @@ struct SettingsView: View {
                                     .strokeBorder(Color.primary.opacity(0.10), lineWidth: 0.75)
                             )
 
-                        Text(appState.tr("UX-тренажёр iOS", "UX Trainer iOS"))
+                        Text("Molti iOS")
                             .font(.footnote.weight(.semibold))
 
                         Text(appState.tr(
@@ -361,7 +360,7 @@ private struct TelegramSyncSettingsView: View {
                                 .font(.caption)
                                 .foregroundStyle(.secondary)
                             } else {
-                                Text(appState.tr("Связано с @uxuitrainer_bot", "Linked with @uxuitrainer_bot"))
+                                Text(appState.tr("Связано с @moltiapp_bot", "Linked with @moltiapp_bot"))
                                     .font(.caption)
                                     .foregroundStyle(.secondary)
                             }
@@ -410,8 +409,8 @@ private struct TelegramSyncSettingsView: View {
                             Text(appState.tr("Синхронизация с ботом", "Sync with Telegram Bot"))
                                 .font(.headline.weight(.bold))
                             Text(appState.tr(
-                                "Объединим твой стрик, календарь, ответы и прочитанные уроки между iPhone и @uxuitrainer_bot.",
-                                "Merge your streak, calendar, answers, and read lessons between iPhone and @uxuitrainer_bot."
+                                "Объединим твой стрик, календарь, ответы и прочитанные уроки между iPhone и @moltiapp_bot.",
+                                "Merge your streak, calendar, answers, and read lessons between iPhone and @moltiapp_bot."
                             ))
                             .font(.subheadline)
                             .foregroundStyle(.secondary)
@@ -429,7 +428,7 @@ private struct TelegramSyncSettingsView: View {
                             TelegramPlaneShape()
                                 .fill(.white)
                                 .frame(width: 15, height: 13)
-                            Text(appState.tr("Получить код в @uxuitrainer_bot", "Get code in @uxuitrainer_bot"))
+                            Text(appState.tr("Получить код в @moltiapp_bot", "Get code in @moltiapp_bot"))
                                 .font(.subheadline.weight(.semibold))
                         }
                         .frame(maxWidth: .infinity, minHeight: 46)
@@ -694,8 +693,8 @@ private struct PrivacyInfoView: View {
                     .font(AppFont.sectionTitle)
 
                 Text(appState.tr(
-                    "UX-тренажёр не собирает и не продаёт персональные данные. Весь прогресс, история ответов, стрик и настройки хранятся локально на iPhone. Если вы сами включите синхронизацию с Telegram, прогресс будет объединяться с вашим аккаунтом в @uxuitrainer_bot.",
-                    "UX Trainer does not collect or sell personal data. All progress, answer history, streak, and settings are stored locally on your iPhone. If you opt in to Telegram Sync, your progress syncs with your @uxuitrainer_bot account."
+                    "Molti не собирает и не продаёт персональные данные. Весь прогресс, история ответов, стрик и настройки хранятся локально на iPhone. Если вы сами включите синхронизацию с Telegram, прогресс будет объединяться с вашим аккаунтом в @moltiapp_bot.",
+                    "Molti does not collect or sell personal data. All progress, answer history, streak, and settings are stored locally on your iPhone. If you opt in to Telegram Sync, your progress syncs with your @moltiapp_bot account."
                 ))
                     .font(AppFont.body)
                     .foregroundStyle(.secondary)

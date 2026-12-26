@@ -604,6 +604,9 @@ public enum SearchEngine {
                 case .term(let term, let t):
                     headingChunks.append(term)
                     bodyChunks.append(t)
+                case .think(let q, let a):
+                    bodyChunks.append(q)
+                    bodyChunks.append(a)
                 case .paragraph(let t), .life(let t):
                     bodyChunks.append(t)
                 case .list(let items):

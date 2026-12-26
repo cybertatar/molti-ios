@@ -5,7 +5,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>ru</string>
 	<key>CFBundleDisplayName</key>
-	<string>UX Trainer</string>
+	<string>Molti</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -24,9 +24,10 @@
 			<key>CFBundleTypeRole</key>
 			<string>Editor</string>
 			<key>CFBundleURLName</key>
-			<string>design.tyncherov.uxtrainer</string>
+			<string>design.tyncherov.molti</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
+				<string>molti</string>
 				<string>uxtrainer</string>
 			</array>
 		</dict>

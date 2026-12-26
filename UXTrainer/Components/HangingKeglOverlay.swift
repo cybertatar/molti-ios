@@ -1,145 +1,137 @@
 import SwiftUI
+import UIKit
 
-/// Animated 24x32 pixel-art sprite of Kegle desperately trying to scramble back onto the Dynamic Island.
-/// Frame 0: left hind leg kicked up, tail right.
-/// Frame 1: right hind leg kicked up, tail left, open mouth ("мяу!").
-/// Frame 2: both hind legs tucked up trying to pull back up, tail curled left.
-struct HangingKeglSprite: View {
-    var width: CGFloat = 68
-    var frame: Int = 0
+@MainActor
+private final class HangingMoltiAssets {
+    static let shared = HangingMoltiAssets()
+    private var cache: [String: UIImage] = [:]
 
-    private static let headTop: [String] = [
-        "KKKK................KKKK",
-        "KWWK................KWWK",
-        "KWWK..K..........K..KWWK",
-        "KWWK.KOK........KOK.KWWK",
-        "KWWK.KOOK......KOOK.KWWK",
-        "KWWKKOOOKKKKKKKKOOOKKWWK",
-        ".KWWKWWWWWWWWWWWWWWKWWK.",
-        ".KWWKWWEEWWWWWWEEWWKWWK.",
-        "SSKWWWWEEWWWWWWEEWWWWKSS",
-        "SSKWWWWWWWWOOWWWWWWWWKSS",
-    ]
-
-    private static let mouthNormal: [String] = [
-        "..KWWWWWWWWMMWWWWWWWWK..",
-        "...KWWWWWWMWWMWWWWWWK...",
-        "....KKWWWWWMMWWWWWKK....",
-    ]
-
-    private static let mouthMeow: [String] = [
-        "..KWWWWWWWWMMWWWWWWWWK..",
-        "...KWWWWWWMRRMWWWWWWK...",
-        "....KKWWWWWMMWWWWWKK....",
-    ]
-
-    private static let torso: [String] = [
-        "......KRGRGRGRGRGK......",
-        ".....KWWWWWWWWWWWWK.....",
-        ".....KWWWWWWWWWWWWK.....",
-        ".....KWWWWWWWWWWWWK.....",
-        ".....KWWWWWWWWWWWWK.....",
-        ".....KWWWWWWWWWWWWK.....",
-        ".....KWWWWWWWWWWWWK.....",
-        ".....KWWWWWWWWWWWWK.....",
-        ".....KWWWWWWWWWWWWK.....",
-        ".....KWWWWWWWWWWWWK.....",
-    ]
-
-    // Frame 0: left leg tucked/kicking, right leg extended, tail right
-    private static let legsFrame0: [String] = [
-        "....KKWWWWKKKKWWWWK.....",
-        "...KWWWK......KWWWKT....",
-        "...KKKK.......KWWWK.T...",
-        "..............KWWWK..T..",
-        "..............KWWWK..T..",
-        "..............KWWWK...T.",
-        "..............KKKKK...T.",
-        "......................T.",
-        ".....................T..",
-    ]
-
-    // Frame 1: right leg tucked/kicking, left leg extended, tail left
-    private static let legsFrame1: [String] = [
-        ".....KWWWWKKKKWWWWKK....",
-        "...TKWWWK......KWWWK....",
-        "..T.KWWWK.......KKKK....",
-        ".T..KWWWK...............",
-        ".T..KWWWK...............",
-        "T...KWWWK...............",
-        "T...KKKKK...............",
-        ".T......................",
-        "..T.....................",
-    ]
-
-    // Frame 2: both hind legs tucked up scrambling to climb back onto Dynamic Island!
-    private static let legsFrame2: [String] = [
-        "....KKWWWWKKKKWWWWKK....",
-        "...KWWWK........KWWWKT..",
-        "...KWWWK........KWWWK.T.",
-        "...KKKK..........KKKK..T",
-        ".......................T",
-        "......................T.",
-        ".....................T..",
-        "........................",
-        "........................",
-    ]
-
-    private static let allFrames: [[String]] = [
-        headTop + mouthNormal + torso + legsFrame0,
-        headTop + mouthMeow + torso + legsFrame1,
-        headTop + mouthNormal + torso + legsFrame2,
-    ]
-
-    private var height: CGFloat {
-        width * (32.0 / 24.0)
-    }
-
-    var body: some View {
-        let rows = Self.allFrames[abs(frame) % Self.allFrames.count]
-        Canvas { context, size in
-            let cellW = size.width / 24.0
-            let cellH = size.height / 32.0
-
-            for (y, row) in rows.enumerated() {
-                for (x, ch) in row.enumerated() {
-                    guard let color = Self.color(for: ch) else { continue }
-                    let rect = CGRect(
-                        x: CGFloat(x) * cellW,
-                        y: CGFloat(y) * cellH,
-                        width: cellW + 0.35,
-                        height: cellH + 0.35
-                    )
-                    context.fill(Path(rect), with: .color(color))
-                }
-            }
-        }
-        .frame(width: width, height: height)
-        .accessibilityHidden(true)
-    }
-
-    private static func color(for ch: Character) -> Color? {
-        switch ch {
-        case "K", "E", "M", "T":
-            return Color(red: 0.12, green: 0.13, blue: 0.16)
-        case "W":
-            return .white
-        case "O":
-            return Color(red: 0.96, green: 0.56, blue: 0.16)
-        case "S":
-            return Color(red: 0.58, green: 0.64, blue: 0.72)
-        case "R":
-            return Color(red: 0.94, green: 0.34, blue: 0.32)
-        case "G":
-            return Color(red: 0.98, green: 0.78, blue: 0.22)
-        default:
-            return nil
-        }
+    func image(named id: String) -> UIImage? {
+        if let cached = cache[id] { return cached }
+        let url = Bundle.main.url(forResource: id, withExtension: "png", subdirectory: "molti")
+            ?? Bundle.main.url(forResource: id, withExtension: "png")
+        guard let url, let img = UIImage(contentsOfFile: url.path) else { return nil }
+        cache[id] = img
+        return img
     }
 }
 
-/// Tracks vertical overscroll on any ScrollView and hangs an animated scrambling Kegle
-/// right beneath the iPhone Dynamic Island when the user pulls past the threshold.
+/// Custom Bezier stretchy slime tether hanging seamlessly from the bottom edge
+/// of the iPhone Dynamic Island right into Molti's stretched droplet crown.
+private struct SlimeTetherView: View {
+    let length: CGFloat
+    let tension: CGFloat
+    let collarScale: CGFloat
+
+    var body: some View {
+        let clampedLen = max(0, length)
+        let canvasW: CGFloat = 64
+        let topHalfW: CGFloat = (24 - tension * 5) * collarScale
+        let waistHalfW: CGFloat = max(3.5, (13.5 - tension * 8.2) * collarScale)
+        let bottomHalfW: CGFloat = (6.8 - tension * 1.1) * collarScale
+        let cx = canvasW / 2
+
+        let bodyPath = Path { p in
+            p.move(to: CGPoint(x: cx - topHalfW, y: 0))
+            p.addCurve(
+                to: CGPoint(x: cx - waistHalfW, y: clampedLen * 0.56),
+                control1: CGPoint(x: cx - topHalfW * 0.85, y: clampedLen * 0.22),
+                control2: CGPoint(x: cx - waistHalfW * 1.15, y: clampedLen * 0.36)
+            )
+            p.addCurve(
+                to: CGPoint(x: cx - bottomHalfW, y: clampedLen + 14),
+                control1: CGPoint(x: cx - waistHalfW * 0.92, y: clampedLen * 0.78),
+                control2: CGPoint(x: cx - bottomHalfW * 1.05, y: clampedLen * 0.94)
+            )
+            p.addLine(to: CGPoint(x: cx + bottomHalfW, y: clampedLen + 14))
+            p.addCurve(
+                to: CGPoint(x: cx + waistHalfW, y: clampedLen * 0.56),
+                control1: CGPoint(x: cx + bottomHalfW * 1.05, y: clampedLen * 0.94),
+                control2: CGPoint(x: cx + waistHalfW * 0.92, y: clampedLen * 0.78)
+            )
+            p.addCurve(
+                to: CGPoint(x: cx + topHalfW, y: 0),
+                control1: CGPoint(x: cx + waistHalfW * 1.15, y: clampedLen * 0.36),
+                control2: CGPoint(x: cx + topHalfW * 0.85, y: clampedLen * 0.22)
+            )
+            p.closeSubpath()
+        }
+
+        let leftEdge = Path { p in
+            p.move(to: CGPoint(x: cx - topHalfW, y: 0))
+            p.addCurve(
+                to: CGPoint(x: cx - waistHalfW, y: clampedLen * 0.56),
+                control1: CGPoint(x: cx - topHalfW * 0.85, y: clampedLen * 0.22),
+                control2: CGPoint(x: cx - waistHalfW * 1.15, y: clampedLen * 0.36)
+            )
+            p.addCurve(
+                to: CGPoint(x: cx - bottomHalfW, y: clampedLen + 12),
+                control1: CGPoint(x: cx - waistHalfW * 0.92, y: clampedLen * 0.78),
+                control2: CGPoint(x: cx - bottomHalfW * 1.05, y: clampedLen * 0.94)
+            )
+        }
+
+        let rightEdge = Path { p in
+            p.move(to: CGPoint(x: cx + topHalfW, y: 0))
+            p.addCurve(
+                to: CGPoint(x: cx + waistHalfW, y: clampedLen * 0.56),
+                control1: CGPoint(x: cx + topHalfW * 0.85, y: clampedLen * 0.22),
+                control2: CGPoint(x: cx + waistHalfW * 1.15, y: clampedLen * 0.36)
+            )
+            p.addCurve(
+                to: CGPoint(x: cx + bottomHalfW, y: clampedLen + 12),
+                control1: CGPoint(x: cx + waistHalfW * 0.92, y: clampedLen * 0.78),
+                control2: CGPoint(x: cx + bottomHalfW * 1.05, y: clampedLen * 0.94)
+            )
+        }
+
+        let shinePath = Path { p in
+            let sX = cx - waistHalfW * 0.48
+            p.move(to: CGPoint(x: cx - topHalfW * 0.48, y: 4))
+            p.addQuadCurve(
+                to: CGPoint(x: sX, y: clampedLen * 0.78),
+                control: CGPoint(x: sX - 1.5, y: clampedLen * 0.42)
+            )
+        }
+
+        return ZStack {
+            bodyPath.fill(
+                LinearGradient(
+                    colors: [
+                        Color(red: 0.69, green: 0.89, blue: 1.0),
+                        Color(red: 0.49, green: 0.79, blue: 0.98),
+                        Color(red: 0.62, green: 0.86, blue: 1.0),
+                    ],
+                    startPoint: .leading,
+                    endPoint: .trailing
+                )
+            )
+            shinePath.stroke(
+                Color.white.opacity(0.72),
+                style: StrokeStyle(lineWidth: 2.2, lineCap: .round)
+            )
+            leftEdge.stroke(
+                Color(red: 0.17, green: 0.27, blue: 0.38),
+                style: StrokeStyle(lineWidth: 2.2, lineCap: .round)
+            )
+            rightEdge.stroke(
+                Color(red: 0.17, green: 0.27, blue: 0.38),
+                style: StrokeStyle(lineWidth: 2.2, lineCap: .round)
+            )
+        }
+        .frame(width: canvasW, height: clampedLen + 14)
+    }
+}
+
+@MainActor
+private func deviceTopSafeAreaInset() -> CGFloat {
+    let scenes = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
+    let window = scenes.flatMap(\.windows).first(where: \.isKeyWindow) ?? scenes.first?.windows.first
+    return window?.safeAreaInsets.top ?? 0
+}
+
+/// Tracks vertical overscroll on any ScrollView and smoothly oozes Molti out from
+/// beneath the iPhone Dynamic Island like elastic translucent slime.
 struct DynamicIslandKeglOverlay: View {
     let overscroll: CGFloat
 
@@ -148,64 +140,121 @@ struct DynamicIslandKeglOverlay: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.locale) private var locale
 
-    private let hangDelay: CGFloat = 44
-    private let catWidth: CGFloat = 68
-    private var catHeight: CGFloat { catWidth * (32.0 / 24.0) }
+    private let hangDelay: CGFloat = 10
+    private let maxPull: CGFloat = 120
+    private let moltiSize: CGFloat = 82
     private var phrases: [String] {
         locale.language.languageCode?.identifier == "en"
-            ? ["hanging on!", "whoa!", "meow!", "let go!"]
-            : ["держусь!", "ой!", "мяу!", "пускай!"]
+            ? [
+                "stretchy!",
+                "holding on!",
+                "won't unstick!",
+                "bloop!",
+                "i'm pure jelly!",
+                "hey, that tickles!",
+                "ceiling ahead!",
+                "about to pop!",
+                "slipping down!",
+                "launch me to space!",
+                "melted cheese mode!",
+                "i'm gum now...",
+            ]
+            : [
+                "ой, тянусь!",
+                "держись!",
+                "не отклеюсь!",
+                "бульк!",
+                "я же желешка!",
+                "ай, щекотно!",
+                "выше уже потолок!",
+                "сейчас чпокну!",
+                "скольжу вниз!",
+                "отпусти, я в космос!",
+                "тянусь как сыр!",
+                "ну всё, я жвачка...",
+            ]
     }
 
     var body: some View {
         let raw = max(0, overscroll - hangDelay)
-        let shown = min(raw, catHeight)
-        let progress = shown / catHeight
+        let extra = max(0, raw - maxPull)
+        let p = min(1, raw / maxPull)
+        let emerge = min(1, p / 0.42)
+        let e = emerge * emerge * (3 - 2 * emerge)
+        let stretch = max(0, (p - 0.42) / 0.58)
+        let tension = min(1, stretch + extra / 140)
+        let tetherLen = 12 * e + stretch * 44 + min(26, extra * 0.35)
+        let collarScale = 0.4 + 0.6 * e
+        let oozeOpacity = min(1, raw / 14)
 
         GeometryReader { geo in
             let globalMinY = geo.frame(in: .global).minY
-            let screenTopAnchor: CGFloat = 46
+            let topInset = deviceTopSafeAreaInset()
+            let screenTopAnchor: CGFloat = topInset >= 54 ? 44 : (topInset >= 44 ? 30 : 0)
             let localAnchorY = screenTopAnchor - globalMinY
 
-            if shown > 0.5 {
-                TimelineView(.animation(paused: reduceMotion || progress < 0.25)) { timeline in
+            if raw > 0.5 {
+                TimelineView(.animation(paused: reduceMotion || p < 0.25)) { timeline in
                     let t = timeline.date.timeIntervalSinceReferenceDate
-                    // Scramble cycle (~6.5 fps kicking legs & wagging tail)
-                    let frameIndex = reduceMotion ? 0 : Int(t * 6.5) % 3
-                    // Rhythmic "pull up -> slip back" struggle along Y
-                    let strugglePull: CGFloat = reduceMotion ? 0 : (-abs(sin(t * 5.2)) * 5.0 * progress)
-                    // Lively side-to-side dangle wiggle anchored at the paws gripping the Dynamic Island
-                    let wiggleAngle: Double = reduceMotion ? 0 : (sin(t * 7.8) * 5.5 * Double(progress))
+                    let frameId: String = {
+                        if p < 0.55 { return "hang_01" }
+                        if p < 0.85 { return "hang_02" }
+                        if reduceMotion { return "hang_03" }
+                        return Int(t * 4.5) % 2 == 0 ? "hang_03" : "hang_02"
+                    }()
+                    let swayAngle: Double = reduceMotion ? 0 : sin(t * 6.0) * 4.5 * Double(e * p)
+                    let elasticY: CGFloat = reduceMotion ? 0 : sin(t * 9.0) * 1.4 * p
+                    let moltiY = (-moltiSize + 4) * (1 - e) + (tetherLen - 15) * e + elasticY
+                    let scaleX = (0.52 + 0.48 * e) * (1 - tension * 0.06)
+                    let scaleY = (0.68 + 0.32 * e) * (1 + tension * 0.08)
+                    let img = HangingMoltiAssets.shared.image(named: frameId)
 
-                    ZStack(alignment: .topLeading) {
-                        HangingKeglSprite(width: catWidth, frame: frameIndex)
-                            .rotationEffect(.degrees(wiggleAngle), anchor: .top)
-                            .offset(y: -(catHeight - shown) + strugglePull)
-                            .frame(width: catWidth, height: catHeight, alignment: .top)
-                            .clipped()
+                    ZStack(alignment: .top) {
+                        ZStack(alignment: .top) {
+                            // Stretchy Bezier slime tether anchored at Dynamic Island bottom edge
+                            SlimeTetherView(length: tetherLen, tension: tension, collarScale: collarScale)
 
-                        // Tiny cute comic speech bubble when fully hanging
-                        if progress > 0.82 {
-                            Text(phrases[phraseIndex % phrases.count])
-                                .font(.caption2.weight(.bold))
-                                .foregroundStyle(.primary)
-                                .padding(.horizontal, 8)
-                                .padding(.vertical, 4)
-                                .background(.ultraThinMaterial, in: Capsule())
-                                .overlay(Capsule().strokeBorder(Color.primary.opacity(0.12), lineWidth: 0.75))
-                                .offset(x: catWidth + 4, y: 16 + strugglePull * 0.5)
-                                .transition(.scale(scale: 0.7).combined(with: .opacity))
+                            // Dangling Molti sprite smoothly oozing out from behind the clip edge
+                            Group {
+                                if let img {
+                                    Image(uiImage: img)
+                                        .resizable()
+                                        .scaledToFit()
+                                } else {
+                                    Circle().fill(BrandPalette.accent.opacity(0.4))
+                                }
+                            }
+                            .frame(width: moltiSize, height: moltiSize)
+                            .offset(y: moltiY)
+                            .scaleEffect(x: scaleX, y: scaleY, anchor: .top)
+
+                            // Cute speech pill near peak stretch
+                            if p > 0.82 {
+                                Text(phrases[phraseIndex % phrases.count])
+                                    .font(.caption2.weight(.bold))
+                                    .foregroundStyle(.primary)
+                                    .padding(.horizontal, 9)
+                                    .padding(.vertical, 4)
+                                    .background(.ultraThinMaterial, in: Capsule())
+                                    .overlay(Capsule().strokeBorder(BrandPalette.accent.opacity(0.28), lineWidth: 0.8))
+                                    .offset(x: 68, y: tetherLen + 20)
+                                    .transition(.scale(scale: 0.7).combined(with: .opacity))
+                            }
                         }
+                        .frame(width: moltiSize, height: 240, alignment: .top)
+                        .rotationEffect(.degrees(swayAngle), anchor: .top)
+                        .opacity(oozeOpacity)
                     }
-                    .frame(width: catWidth, height: catHeight, alignment: .top)
-                    .position(x: geo.size.width / 2, y: localAnchorY + catHeight / 2)
+                    .frame(width: geo.size.width, height: 240, alignment: .top)
+                    .clipped()
+                    .offset(y: localAnchorY)
                 }
                 .allowsHitTesting(false)
             }
         }
         .ignoresSafeArea(edges: .top)
         .allowsHitTesting(false)
-        .onChange(of: progress >= 0.96) { _, isFull in
+        .onChange(of: p >= 0.94) { _, isFull in
             if isFull && !didFireHaptic {
                 didFireHaptic = true
                 phraseIndex = (phraseIndex + 1) % phrases.count
@@ -217,7 +266,7 @@ struct DynamicIslandKeglOverlay: View {
     }
 }
 
-/// Modifier that observes a ScrollView's top overscroll and renders Hanging Kegle at the Dynamic Island.
+/// Modifier that observes a ScrollView's top overscroll and stretches Molti from the Dynamic Island.
 struct DynamicIslandKeglModifier: ViewModifier {
     @State private var overscroll: CGFloat = 0
 

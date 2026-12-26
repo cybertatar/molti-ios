@@ -32,6 +32,7 @@ APP_SOURCES = [
     "UXTrainer/Components/HangingKeglOverlay.swift",
     "UXTrainer/Components/IllustrationView.swift",
     "UXTrainer/Components/KeglResultScene.swift",
+    "UXTrainer/Components/MoltiView.swift",
     "UXTrainer/Components/ShareCards.swift",
     "UXTrainer/Components/SkillRadarChart.swift",
     "UXTrainer/Views/HomeView.swift",
@@ -52,6 +53,7 @@ APP_RESOURCES = [
     "UXTrainer/Resources/content.en.json",
     "UXTrainer/Resources/illustrations.json",
     "UXTrainer/Resources/illustrations.en.json",
+    "UXTrainer/Resources/molti",
 ]
 
 WIDGET_SOURCES = [
@@ -81,6 +83,8 @@ def file_type(path: str) -> str:
         return "text.plist.xml"
     if path.endswith(".entitlements"):
         return "text.plist.entitlements"
+    if path.endswith("/molti") or os.path.isdir(REPO_ROOT / path):
+        return "folder"
     return "text"
 
 
@@ -455,7 +459,7 @@ def generate():
 \t\t\t\tGENERATE_INFOPLIST_FILE = NO;
 \t\t\t\tINFOPLIST_FILE = UXTrainer/Info.plist;
 \t\t\t\tLD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
-\t\t\t\tPRODUCT_BUNDLE_IDENTIFIER = design.tyncherov.uxtrainer;
+\t\t\t\tPRODUCT_BUNDLE_IDENTIFIER = design.tyncherov.molti;
 \t\t\t\tPRODUCT_NAME = "$(TARGET_NAME)";
 \t\t\t\tSUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 \t\t\t\tSUPPORTS_MACCATALYST = NO;
@@ -472,7 +476,7 @@ def generate():
 \t\t\t\tGENERATE_INFOPLIST_FILE = NO;
 \t\t\t\tINFOPLIST_FILE = UXTrainer/Info.plist;
 \t\t\t\tLD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
-\t\t\t\tPRODUCT_BUNDLE_IDENTIFIER = design.tyncherov.uxtrainer;
+\t\t\t\tPRODUCT_BUNDLE_IDENTIFIER = design.tyncherov.molti;
 \t\t\t\tPRODUCT_NAME = "$(TARGET_NAME)";
 \t\t\t\tSUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 \t\t\t\tSUPPORTS_MACCATALYST = NO;
@@ -488,7 +492,7 @@ def generate():
 \t\t\t\tGENERATE_INFOPLIST_FILE = NO;
 \t\t\t\tINFOPLIST_FILE = UXTrainerWidget/Info.plist;
 \t\t\t\tLD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
-\t\t\t\tPRODUCT_BUNDLE_IDENTIFIER = design.tyncherov.uxtrainer.widget;
+\t\t\t\tPRODUCT_BUNDLE_IDENTIFIER = design.tyncherov.molti.widget;
 \t\t\t\tPRODUCT_NAME = "$(TARGET_NAME)";
 \t\t\t\tSKIP_INSTALL = YES;
 \t\t\t\tSUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -504,7 +508,7 @@ def generate():
 \t\t\t\tGENERATE_INFOPLIST_FILE = NO;
 \t\t\t\tINFOPLIST_FILE = UXTrainerWidget/Info.plist;
 \t\t\t\tLD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
-\t\t\t\tPRODUCT_BUNDLE_IDENTIFIER = design.tyncherov.uxtrainer.widget;
+\t\t\t\tPRODUCT_BUNDLE_IDENTIFIER = design.tyncherov.molti.widget;
 \t\t\t\tPRODUCT_NAME = "$(TARGET_NAME)";
 \t\t\t\tSKIP_INSTALL = YES;
 \t\t\t\tSUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
